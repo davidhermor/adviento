@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talleres y Devocionales para recursos de Autosuficiencia</title>
+    <style>
+        :root {
+            --primary: #005577;
+            --secondary: #007799;
+            --bg: #f4f7f9;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --accent: #e8f4f8;
+            --border: #d1dce5;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.8rem;
+        }
+        header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        /* Tabla de reservas en vivo */
+        .agenda-box {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .agenda-box h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+        /* Grid de Talleres */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+        }
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.75rem;
+        }
+        .card h3 {
+            margin: 0 0 1rem 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .card p {
+            margin: 0.4rem 0;
+            font-size: 0.92rem;
+        }
+        .card strong {
+            color: #111;
+        }
+        .nota-especial {
+            background-color: #fff8e6;
+            border-left: 3px solid #f0ad4e;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+            margin-top: 0.75rem;
+        }
+        .btn-reservar {
+            margin-top: 1.2rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-reservar:hover {
+            background-color: var(--secondary);
+        }
+        /* Modal / Formulario */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 480px;
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            top: 1rem; right: 1.2rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        .aviso-aviso {
+            font-size: 0.85rem;
+            color: #555;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Talleres y Devocionales para recursos de Autosuficiencia</h1>
+    <p>Catálogo de capacitaciones y calendario compartido para líderes de Barrio y Estaca</p>
+</header>
+
+<div class="container">
+
+    <!-- SECCIÓN CALENDARIO COMPARTIDO -->
+    <div class="agenda-box">
+        <h2>📅 Fechas y Capillas ya propuestas por otros líderes</h2>
+        <p style="font-size: 0.9rem; margin-top: 0;">Revise esta lista antes de agendar para evitar solapamientos en fechas y ubicaciones.</p>
+        <div style="overflow-x:auto;">
+            <table id="tabla-reservas">
+                <thead>
+                    <tr>
+                        <th>Fecha Sugerida</th>
+                        <th>Capilla / Lugar</th>
+                        <th>Taller o Devocional</th>
+                        <th>Unidad / Líder</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-reservas">
+                    <tr><td colspan="4" style="text-align:center; color:#666;">Cargando fechas agendadas...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECCIÓN CATÁLOGO DE TALLERES -->
+    <h2 style="color: var(--primary); margin-bottom: 1rem;">Seleccione una opción para ver detalles o agendar</h2>
+    <div class="grid" id="catalogo"></div>
+
+</div>
+
+<!-- MODAL DE RESERVA -->
+<div class="modal" id="modalReserva">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h3 style="margin-top:0; color:var(--primary);">Agendar Fecha y Capilla</h3>
+        <form id="formReserva">
+            <div class="form-group">
+                <label>Actividad seleccionada:</label>
+                <input type="text" id="inputTaller" name="taller" readonly style="background:#eee;">
+            </div>
+            <div class="form-group">
+                <label>Su Nombre y Llamamiento (Ej. Obispo Pérez / Pte. Cuórum):</label>
+                <input type="text" id="inputLider" name="lider" required placeholder="Nombre y llamamiento">
+            </div>
+            <div class="form-group">
+                <label>Barrio o Estaca:</label>
+                <input type="text" id="inputUnidad" name="unidad" required placeholder="Ej. Barrio Manresa / Estaca Barcelona">
+            </div>
+            <div class="form-group">
+                <label>Capilla propuesta:</label>
+                <input type="text" id="inputCapilla" name="capilla" required placeholder="Nombre de la capilla (o 'Online' si aplica)">
+            </div>
+            <div class="form-group">
+                <label>Fecha sugerida:</label>
+                <input type="date" id="inputFecha" name="fecha" required>
+            </div>
+            <button type="submit" class="btn-reservar" style="width:100%;" id="btnEnviar">Confirmar y Enviar Propuesta</button>
+            <p class="aviso-aviso">Al enviar, la fecha aparecerá en la tabla superior y se notificará automáticamente a los misioneros de Autosuficiencia.</p>
+        </form>
+    </div>
+</div>
+
+<script>
+    // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (Ver Paso 2)
+    const SCRIPT_URL = "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT";
+
+    // DATOS EXTRAÍDOS DE TU EXCEL
+    const talleres = [
+        {
+            titulo: "Taller Acelerado Búsqueda de Empleo",
+            modalidad: "Únicamente presencial",
+            proposito: "Proporcionar a los asistentes técnicas y recursos para acceder a las opciones de empleo. Conocer las estrategias de la competencia laboral, cómo elaborar un buen currículum, una presentación personal productiva y conseguir una entrevista adecuada.",
+            duracion: "Taller empleo: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
+            beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo para la Educación reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
+            asistentes: "Miembros y amigos adultos (menores de 18 años con autorización paterna). El Consejo asignado está invitado.",
+            nota: ""
+        },
+        {
+            titulo: "Taller de Educación y Orientación Académica",
+            modalidad: "Únicamente presencial",
+            proposito: "Mostrar a los jóvenes adultos las posibilidades y opciones académicas, costos y trámites (Universidades, Centros de formación). Mostrar la fe como motivo de acción y la confianza en el Señor a través de la obediencia.",
+            duracion: "Taller Educación y Orientación: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
