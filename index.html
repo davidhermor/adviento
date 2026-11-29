@@ -6,13 +6,17 @@
     <title>Talleres y Devocionales para recursos de Autosuficiencia</title>
     <style>
         :root {
-            --primary: #005577;
-            --secondary: #007799;
-            --bg: #f4f7f9;
+            --primary: #004b6b;
+            --secondary: #007399;
+            --bg: #eef3f7;
             --card-bg: #ffffff;
-            --text: #333333;
-            --accent: #e8f4f8;
-            --border: #d1dce5;
+            --text: #2c353d;
+            --muted: #5c6b77;
+            --accent: #e3f1f7;
+            --border: #d5e0e8;
+        }
+        * {
+            box-sizing: border-box;
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -20,115 +24,160 @@
             color: var(--text);
             margin: 0;
             padding: 0;
-            line-height: 1.5;
+            line-height: 1.55;
         }
         header {
-            background-color: var(--primary);
+            background: linear-gradient(135deg, #003b54 0%, var(--primary) 55%, var(--secondary) 100%);
             color: white;
-            padding: 2rem 1rem;
+            padding: 2.5rem 1.25rem;
             text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 59, 84, 0.18);
         }
         header h1 {
             margin: 0 0 0.5rem 0;
-            font-size: 1.8rem;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
         }
         header p {
-            margin: 0;
-            opacity: 0.9;
-            font-size: 1rem;
+            margin: 0 auto;
+            max-width: 720px;
+            opacity: 0.94;
+            font-size: 1.02rem;
         }
         .container {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 1rem;
+            max-width: 1160px;
+            margin: 2.25rem auto 3rem auto;
+            padding: 0 1.25rem;
         }
         /* Tabla de reservas en vivo */
         .agenda-box {
             background: var(--card-bg);
-            border: 2px solid var(--primary);
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 2.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 2.75rem;
+            box-shadow: 0 6px 20px rgba(0, 45, 70, 0.06);
         }
         .agenda-box h2 {
             margin-top: 0;
             color: var(--primary);
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
+            padding-bottom: 0.65rem;
         }
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 1rem;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
         th, td {
             text-align: left;
-            padding: 0.75rem;
+            padding: 0.8rem 0.9rem;
             border-bottom: 1px solid var(--border);
         }
         th {
             background-color: var(--accent);
             color: var(--primary);
+            font-weight: 600;
+        }
+        tbody tr:hover {
+            background-color: #f8fbfd;
+        }
+        .section-title {
+            color: var(--primary);
+            margin: 0 0 1.25rem 0;
+            font-size: 1.4rem;
         }
         /* Grid de Talleres */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.75rem;
         }
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
+            border-radius: 12px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+            box-shadow: 0 6px 18px rgba(0, 45, 70, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(0, 45, 70, 0.11);
+        }
+        .card-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 185px;
+            overflow: hidden;
+            background-color: var(--accent);
+        }
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .card-body {
+            padding: 1.4rem 1.5rem 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
         }
         .badge {
             display: inline-block;
             background: var(--accent);
             color: var(--primary);
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: bold;
+            border: 1px solid #c5dfec;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
             margin-bottom: 0.75rem;
         }
         .card h3 {
-            margin: 0 0 1rem 0;
+            margin: 0 0 0.9rem 0;
             color: var(--primary);
-            font-size: 1.2rem;
+            font-size: 1.18rem;
+            line-height: 1.35;
         }
         .card p {
-            margin: 0.4rem 0;
-            font-size: 0.92rem;
+            margin: 0.45rem 0;
+            font-size: 0.91rem;
+            color: var(--text);
         }
         .card strong {
-            color: #111;
+            color: #102433;
         }
         .nota-especial {
-            background-color: #fff8e6;
-            border-left: 3px solid #f0ad4e;
-            padding: 0.5rem;
-            font-size: 0.85rem;
-            margin-top: 0.75rem;
+            background-color: #fff9eb;
+            border-left: 3px solid #e6a82e;
+            border-radius: 0 6px 6px 0;
+            padding: 0.6rem 0.75rem;
+            font-size: 0.84rem;
+            color: #5a4310;
+            margin-top: 0.85rem;
         }
         .btn-reservar {
-            margin-top: 1.2rem;
+            margin-top: 1.35rem;
+            width: 100%;
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 0.75rem;
-            border-radius: 5px;
-            font-size: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.98rem;
             cursor: pointer;
-            font-weight: bold;
-            transition: background 0.2s;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
         }
         .btn-reservar:hover {
             background-color: var(--secondary);
@@ -141,48 +190,63 @@
         .modal {
             display: none;
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 29, 43, 0.65);
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            padding: 1rem;
         }
         .modal-content {
             background: white;
             padding: 2rem;
-            border-radius: 8px;
-            width: 90%;
-            max-width: 480px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 490px;
             position: relative;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
         }
         .close {
             position: absolute;
-            top: 1rem; right: 1.2rem;
-            font-size: 1.5rem;
+            top: 1rem;
+            right: 1.25rem;
+            font-size: 1.6rem;
+            line-height: 1;
             cursor: pointer;
-            color: #666;
+            color: var(--muted);
+        }
+        .close:hover {
+            color: #111;
         }
         .form-group {
             margin-bottom: 1rem;
         }
         .form-group label {
             display: block;
-            margin-bottom: 0.3rem;
-            font-weight: bold;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
             font-size: 0.9rem;
         }
-        .form-group input, .form-group select {
+        .form-group input,
+        .form-group select {
             width: 100%;
-            padding: 0.6rem;
+            padding: 0.65rem 0.75rem;
             border: 1px solid var(--border);
-            border-radius: 4px;
-            box-sizing: border-box;
-            font-size: 1rem;
+            border-radius: 6px;
+            font-size: 0.98rem;
+        }
+        .form-group input:focus {
+            outline: 2px solid rgba(0, 115, 153, 0.25);
+            border-color: var(--secondary);
         }
         .aviso-aviso {
-            font-size: 0.85rem;
-            color: #555;
-            margin-top: 0.5rem;
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-top: 0.65rem;
+            margin-bottom: 0;
         }
     </style>
 </head>
@@ -196,9 +260,11 @@
 <div class="container">
 
     <!-- SECCIÓN CALENDARIO COMPARTIDO -->
-    <div class="agenda-box">
-        <h2>📅 Fechas y Capillas ya propuestas por otros líderes</h2>
-        <p style="font-size: 0.9rem; margin-top: 0;">Revise esta lista antes de agendar para evitar solapamientos en fechas y ubicaciones.</p>
+    <section class="agenda-box">
+        <h2>Fechas y Capillas ya propuestas por otros líderes</h2>
+        <p style="font-size: 0.92rem; margin-top: 0; color: var(--muted);">
+            Revise esta lista antes de agendar para evitar solapamientos en fechas y ubicaciones.
+        </p>
         <div style="overflow-x:auto;">
             <table id="tabla-reservas">
                 <thead>
@@ -214,10 +280,10 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
 
     <!-- SECCIÓN CATÁLOGO DE TALLERES -->
-    <h2 style="color: var(--primary); margin-bottom: 1rem;">Seleccione una opción para ver detalles o agendar</h2>
+    <h2 class="section-title">Seleccione una opción para ver detalles o agendar</h2>
     <div class="grid" id="catalogo"></div>
 
 </div>
@@ -230,7 +296,7 @@
         <form id="formReserva">
             <div class="form-group">
                 <label>Actividad seleccionada:</label>
-                <input type="text" id="inputTaller" name="taller" readonly style="background:#eee;">
+                <input type="text" id="inputTaller" name="taller" readonly style="background:#f2f5f8;">
             </div>
             <div class="form-group">
                 <label>Su Nombre y Llamamiento (Ej. Obispo Pérez / Pte. Cuórum):</label>
@@ -248,7 +314,7 @@
                 <label>Fecha sugerida:</label>
                 <input type="date" id="inputFecha" name="fecha" required>
             </div>
-            <button type="submit" class="btn-reservar" style="width:100%;" id="btnEnviar">Confirmar y Enviar Propuesta</button>
+            <button type="submit" class="btn-reservar" id="btnEnviar">Confirmar y Enviar Propuesta</button>
             <p class="aviso-aviso">Al enviar, la fecha aparecerá en la tabla superior y se notificará automáticamente a los misioneros de Autosuficiencia.</p>
         </form>
     </div>
@@ -261,6 +327,8 @@
         {
             titulo: "Taller Acelerado Búsqueda de Empleo",
             modalidad: "Únicamente presencial",
+            imagen: "https://elcandidatoidoneo.com/wp-content/uploads/2014/07/preparaci%C3%B3n-de-la-entrevista.jpg",
+            imagenAlt: "Preparación de entrevista laboral y revisión de expediente profesional",
             proposito: "Proporcionar a los asistentes técnicas y recursos para acceder a las opciones de empleo. Conocer las estrategias de la competencia laboral, cómo elaborar un buen currículum, una presentación personal productiva y conseguir una entrevista adecuada.",
             duracion: "Taller empleo: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
             beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo para la Educación reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
@@ -270,6 +338,8 @@
         {
             titulo: "Taller de Educación y Orientación Académica",
             modalidad: "Únicamente presencial",
+            imagen: "https://universoabierto.org/wp-content/uploads/2017/03/students_studying_in_university_library.jpg",
+            imagenAlt: "Estudiantes consultando materiales y estudiando en una biblioteca universitaria",
             proposito: "Mostrar a los jóvenes adultos las posibilidades y opciones académicas, costos y trámites (Universidades, Centros de formación). Mostrar la fe como motivo de acción y la confianza en el Señor a través de la obediencia.",
             duracion: "Taller Educación y Orientación: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
             beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
@@ -279,6 +349,8 @@
         {
             titulo: "Devocional: BYU Pathway",
             modalidad: "Únicamente presencial",
+            imagen: "https://www.churchofjesuschrist.org/imgs/b42fb8e513a611ef810ceeeeac1e1bfbd6b8bda8/full/800%2C/0/default",
+            imagenAlt: "Templo de Barcelona de La Iglesia de Jesucristo de los Santos de los Últimos Días",
             proposito: "Mostrar las opciones y posibilidades del programa BYU Pathway. Conocer los procesos, diferentes titulaciones y certificados disponibles, su utilidad y las posibilidades de convalidación.",
             duracion: "10:00 a 14:00 (4 horas).",
             beneficios: "Ideal para quien desee estudiar una carrera universitaria más económica a través de BYU-Idaho; muy válida para encontrar empleo y servir de puente a otra universidad.",
@@ -288,6 +360,8 @@
         {
             titulo: "Devocional: Todos los Recursos de Bienestar y Autosuficiencia",
             modalidad: "Preferentemente presencial",
+            imagen: "https://www.churchofjesuschrist.org/imgs/b42fb8e513a611ef810ceeeeac1e1bfbd6b8bda8/full/800%2C/0/default",
+            imagenAlt: "Templo de Barcelona de La Iglesia de Jesucristo de los Santos de los Últimos Días",
             proposito: "Mostrar todos los recursos disponibles para el Bienestar y la Autosuficiencia de los miembros: cómo se desarrollan, tiempos, quiénes los llevan a cabo, en qué consisten y a qué perfil de ayuda va mejor cada uno.",
             duracion: "1 hora y media.",
             beneficios: "Conocer en detalle los recursos disponibles para el bienestar y la autosuficiencia de miembros y amigos, y reconocer su capacidad de ayuda.",
@@ -297,6 +371,8 @@
         {
             titulo: "Taller al liderazgo: Formulario 'Plan de Autosuficiencia' y 'Guía del obispo'",
             modalidad: "Presencial o Online",
+            imagen: "https://universoabierto.org/wp-content/uploads/2017/03/students_studying_in_university_library.jpg",
+            imagenAlt: "Revisión de guías y planes de estudio en mesa de trabajo",
             proposito: "Mostrar y enseñar cómo utilizar los dos formularios: 'Plan de Autosuficiencia' y 'Guía del obispo para el Plan de Autosuficiencia', tratando ejemplos prácticos de su uso tanto por el liderazgo como por los miembros necesitados.",
             duracion: "1 hora y media.",
             beneficios: "Los líderes del Barrio (Obispo, Pte. de Cuórum y Pta. Sociedad de Socorro) reconocen la importancia de estos formularios y cómo hacer un seguimiento eficaz.",
@@ -306,6 +382,8 @@
         {
             titulo: "Plan familiar, de Barrio y de Estaca para emergencias (Mochila 72 horas)",
             modalidad: "Únicamente presencial",
+            imagen: "https://img.pccomponentes.com/pcblog/1744063200000/kiteem2.jpg",
+            imagenAlt: "Guía visual de kit y mochila de emergencia de 72 horas con agua, linterna, botiquín y suministros",
             proposito: "Aprender a elaborar un Plan de Emergencia Familiar, de Barrio y de Estaca. Preparar planes de evacuación, formar comités adecuados a la zona geográfica y ver ejemplos de mochilas de 72 horas según cada unidad familiar.",
             duracion: "2 horas.",
             beneficios: "Concienciar a los miembros sobre la necesidad de tener un Plan, siguiendo el consejo de las Autoridades Generales de la Iglesia y de las autoridades civiles de la Comunidad Europea.",
@@ -315,6 +393,8 @@
         {
             titulo: "Capacitación a Especialistas de Autosuficiencia de Estaca y Barrio",
             modalidad: "Únicamente presencial",
+            imagen: "https://elcandidatoidoneo.com/wp-content/uploads/2014/07/preparaci%C3%B3n-de-la-entrevista.jpg",
+            imagenAlt: "Capacitación y coordinación para especialistas y líderes de autosuficiencia",
             proposito: "Mostrar con sumo detalle las responsabilidades de los Especialistas de Autosuficiencia de Barrio y Estaca, y cómo pueden ayudar y colaborar con el liderazgo y con el Consejo de Barrio.",
             duracion: "1 hora y media.",
             beneficios: "Conocer las asignaciones y cómo gestionarlas. Sentirse realizado viendo que a través de su conocimiento muchos pueden ser ayudados y consolados.",
@@ -344,18 +424,23 @@
             const tarjeta = document.createElement("div");
             tarjeta.className = "card";
             tarjeta.innerHTML = `
-                <div>
-                    <span class="badge">${escaparHTML(t.modalidad)}</span>
-                    <h3>${escaparHTML(t.titulo)}</h3>
-                    <p><strong>Propósito:</strong> ${escaparHTML(t.proposito)}</p>
-                    <p><strong>Duración:</strong> ${escaparHTML(t.duracion)}</p>
-                    <p><strong>Beneficios:</strong> ${escaparHTML(t.beneficios)}</p>
-                    <p><strong>Quiénes asisten:</strong> ${escaparHTML(t.asistentes)}</p>
-                    ${notaHTML}
+                <div class="card-img-wrap">
+                    <img class="card-img" src="${escaparHTML(t.imagen)}" alt="${escaparHTML(t.imagenAlt)}" loading="lazy">
                 </div>
-                <button type="button" class="btn-reservar" data-titulo="${escaparHTML(t.titulo)}">
-                    Sugerir Fecha y Capilla
-                </button>
+                <div class="card-body">
+                    <div>
+                        <span class="badge">${escaparHTML(t.modalidad)}</span>
+                        <h3>${escaparHTML(t.titulo)}</h3>
+                        <p><strong>Propósito:</strong> ${escaparHTML(t.proposito)}</p>
+                        <p><strong>Duración:</strong> ${escaparHTML(t.duracion)}</p>
+                        <p><strong>Beneficios:</strong> ${escaparHTML(t.beneficios)}</p>
+                        <p><strong>Quiénes asisten:</strong> ${escaparHTML(t.asistentes)}</p>
+                        ${notaHTML}
+                    </div>
+                    <button type="button" class="btn-reservar">
+                        Sugerir Fecha y Capilla
+                    </button>
+                </div>
             `;
 
             tarjeta.querySelector(".btn-reservar").addEventListener("click", function () {
@@ -485,24 +570,6 @@
     renderizarCatalogo();
     cargarReservas();
 </script>
-function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = sheet.getDataRange().getValues();
-  var reservas = [];
-  for (var i = 1; i < data.length; i++) {
-    if (!data[i][0] && !data[i][1] && !data[i][2]) continue;
-    reservas.push({
-      fecha: data[i][0],
-      capilla: data[i][1],
-      taller: data[i][2],
-      unidad: data[i][3],
-      lider: data[i][4]
-    });
-  }
-  return ContentService
-    .createTextOutput(JSON.stringify(reservas))
-    .setMimeType(ContentService.MimeType.JSON);
-}
 
 </body>
 </html>
