@@ -133,6 +133,10 @@
         .btn-reservar:hover {
             background-color: var(--secondary);
         }
+        .btn-reservar:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
         /* Modal / Formulario */
         .modal {
             display: none;
@@ -251,10 +255,8 @@
 </div>
 
 <script>
-    // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (Ver Paso 2)
     const SCRIPT_URL = "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT";
 
-    // DATOS EXTRAÍDOS DE TU EXCEL
     const talleres = [
         {
             titulo: "Taller Acelerado Búsqueda de Empleo",
@@ -270,189 +272,219 @@
             modalidad: "Únicamente presencial",
             proposito: "Mostrar a los jóvenes adultos las posibilidades y opciones académicas, costos y trámites (Universidades, Centros de formación). Mostrar la fe como motivo de acción y la confianza en el Señor a través de la obediencia.",
             duracion: "Taller Educación y Orientación: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
-Usa el código con precaución.
-beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
-asistentes: "Jóvenes adultos solteros y Jóvenes adultos casados.",
-nota: "Nota: Solo se contempla una actividad por área geográfica. En la Misión de Barcelona se realiza conjuntamente con las cuatro estacas, y otro día diferente en el Distrito de Baleares."
-},
-{
-titulo: "Devocional: BYU Pathway",
-modalidad: "Únicamente presencial",
-proposito: "Mostrar las opciones y posibilidades del programa BYU Pathway. Conocer los procesos, diferentes titulaciones y certificados disponibles, su utilidad y las posibilidades de convalidación.",
-duracion: "10:00 a 14:00 (4 horas).",
-beneficios: "Ideal para quien desee estudiar una carrera universitaria más económica a través de BYU-Idaho; muy válida para encontrar empleo y servir de puente a otra universidad.",
-asistentes: "Todos los miembros a partir de 18 años.",
-nota: ""
-},
-{
-titulo: "Devocional: Todos los Recursos de Bienestar y Autosuficiencia",
-modalidad: "Preferentemente presencial",
-proposito: "Mostrar todos los recursos disponibles para el Bienestar y la Autosuficiencia de los miembros: cómo se desarrollan, tiempos, quiénes los llevan a cabo, en qué consisten y a qué perfil de ayuda va mejor cada uno.",
-duracion: "1 hora y media.",
-beneficios: "Conocer en detalle los recursos disponibles para el bienestar y la autosuficiencia de miembros y amigos, y reconocer su capacidad de ayuda.",
-asistentes: "Consejos de Barrio.",
-nota: ""
-},
-{
-titulo: "Taller al liderazgo: Formulario 'Plan de Autosuficiencia' y 'Guía del obispo'",
-modalidad: "Presencial o Online",
-proposito: "Mostrar y enseñar cómo utilizar los dos formularios: 'Plan de Autosuficiencia' y 'Guía del obispo para el Plan de Autosuficiencia', tratando ejemplos prácticos de su uso tanto por el liderazgo como por los miembros necesitados.",
-duracion: "1 hora y media.",
-beneficios: "Los líderes del Barrio (Obispo, Pte. de Cuórum y Pta. Sociedad de Socorro) reconocen la importancia de estos formularios y cómo hacer un seguimiento eficaz.",
-asistentes: "Presidencia de Cuórum de Élderes, Presidencia de Sociedad de Socorro (pueden asistir el Obispado y el Consejo de Barrio).",
-nota: ""
-},
-{
-titulo: "Plan familiar, de Barrio y de Estaca para emergencias (Mochila 72 horas)",
-modalidad: "Únicamente presencial",
-proposito: "Aprender a elaborar un Plan de Emergencia Familiar, de Barrio y de Estaca. Preparar planes de evacuación, formar comités adecuados a la zona geográfica y ver ejemplos de mochilas de 72 horas según cada unidad familiar.",
-duracion: "2 horas.",
-beneficios: "Concienciar a los miembros sobre la necesidad de tener un Plan, siguiendo el consejo de las Autoridades Generales de la Iglesia y de las autoridades civiles de la Comunidad Europea.",
-asistentes: "Todos los miembros.",
-nota: ""
-},
-{
-titulo: "Capacitación a Especialistas de Autosuficiencia de Estaca y Barrio",
-modalidad: "Únicamente presencial",
-proposito: "Mostrar con sumo detalle las responsabilidades de los Especialistas de Autosuficiencia de Barrio y Estaca, y cómo pueden ayudar y colaborar con el liderazgo y con el Consejo de Barrio.",
-duracion: "1 hora y media.",
-beneficios: "Conocer las asignaciones y cómo gestionarlas. Sentirse realizado viendo que a través de su conocimiento muchos pueden ser ayudados y consolados.",
-asistentes: "Especialistas de Autosuficiencia de Barrio y Estaca.",
-nota: ""
-}
-];
-// Renderizar tarjetas
-const contenedor = document.getElementById('catalogo');
-talleres.forEach(t => {
-const notaHTML = t.nota ? <div class="nota-especial">${t.nota}</div> : '';
-contenedor.innerHTML += `
+            beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
+            asistentes: "Jóvenes adultos solteros y Jóvenes adultos casados.",
+            nota: "Nota: Solo se contempla una actividad por área geográfica. En la Misión de Barcelona se realiza conjuntamente con las cuatro estacas, y otro día diferente en el Distrito de Baleares."
+        },
+        {
+            titulo: "Devocional: BYU Pathway",
+            modalidad: "Únicamente presencial",
+            proposito: "Mostrar las opciones y posibilidades del programa BYU Pathway. Conocer los procesos, diferentes titulaciones y certificados disponibles, su utilidad y las posibilidades de convalidación.",
+            duracion: "10:00 a 14:00 (4 horas).",
+            beneficios: "Ideal para quien desee estudiar una carrera universitaria más económica a través de BYU-Idaho; muy válida para encontrar empleo y servir de puente a otra universidad.",
+            asistentes: "Todos los miembros a partir de 18 años.",
+            nota: ""
+        },
+        {
+            titulo: "Devocional: Todos los Recursos de Bienestar y Autosuficiencia",
+            modalidad: "Preferentemente presencial",
+            proposito: "Mostrar todos los recursos disponibles para el Bienestar y la Autosuficiencia de los miembros: cómo se desarrollan, tiempos, quiénes los llevan a cabo, en qué consisten y a qué perfil de ayuda va mejor cada uno.",
+            duracion: "1 hora y media.",
+            beneficios: "Conocer en detalle los recursos disponibles para el bienestar y la autosuficiencia de miembros y amigos, y reconocer su capacidad de ayuda.",
+            asistentes: "Consejos de Barrio.",
+            nota: ""
+        },
+        {
+            titulo: "Taller al liderazgo: Formulario 'Plan de Autosuficiencia' y 'Guía del obispo'",
+            modalidad: "Presencial o Online",
+            proposito: "Mostrar y enseñar cómo utilizar los dos formularios: 'Plan de Autosuficiencia' y 'Guía del obispo para el Plan de Autosuficiencia', tratando ejemplos prácticos de su uso tanto por el liderazgo como por los miembros necesitados.",
+            duracion: "1 hora y media.",
+            beneficios: "Los líderes del Barrio (Obispo, Pte. de Cuórum y Pta. Sociedad de Socorro) reconocen la importancia de estos formularios y cómo hacer un seguimiento eficaz.",
+            asistentes: "Presidencia de Cuórum de Élderes, Presidencia de Sociedad de Socorro (pueden asistir el Obispado y el Consejo de Barrio).",
+            nota: ""
+        },
+        {
+            titulo: "Plan familiar, de Barrio y de Estaca para emergencias (Mochila 72 horas)",
+            modalidad: "Únicamente presencial",
+            proposito: "Aprender a elaborar un Plan de Emergencia Familiar, de Barrio y de Estaca. Preparar planes de evacuación, formar comités adecuados a la zona geográfica y ver ejemplos de mochilas de 72 horas según cada unidad familiar.",
+            duracion: "2 horas.",
+            beneficios: "Concienciar a los miembros sobre la necesidad de tener un Plan, siguiendo el consejo de las Autoridades Generales de la Iglesia y de las autoridades civiles de la Comunidad Europea.",
+            asistentes: "Todos los miembros.",
+            nota: ""
+        },
+        {
+            titulo: "Capacitación a Especialistas de Autosuficiencia de Estaca y Barrio",
+            modalidad: "Únicamente presencial",
+            proposito: "Mostrar con sumo detalle las responsabilidades de los Especialistas de Autosuficiencia de Barrio y Estaca, y cómo pueden ayudar y colaborar con el liderazgo y con el Consejo de Barrio.",
+            duracion: "1 hora y media.",
+            beneficios: "Conocer las asignaciones y cómo gestionarlas. Sentirse realizado viendo que a través de su conocimiento muchos pueden ser ayudados y consolados.",
+            asistentes: "Especialistas de Autosuficiencia de Barrio y Estaca.",
+            nota: ""
+        }
+    ];
 
+    function escaparHTML(texto) {
+        return String(texto ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
 
-${t.modalidad}
-${t.titulo}
-Propósito: ${t.proposito}
-Duración: ${t.duracion}
-Beneficios: ${t.beneficios}
-Quiénes asisten: ${t.asistentes}
-${notaHTML}
+    function renderizarCatalogo() {
+        const contenedor = document.getElementById("catalogo");
+        contenedor.innerHTML = "";
 
-Sugerir Fecha y Capilla
+        talleres.forEach(t => {
+            const notaHTML = t.nota
+                ? `<div class="nota-especial">${escaparHTML(t.nota)}</div>`
+                : "";
 
-`;
-});
-// Funciones del Modal
-function abrirModal(titulo) {
-document.getElementById('inputTaller').value = titulo;
-document.getElementById('modalReserva').style.display = 'flex';
-}
-function cerrarModal() {
-document.getElementById('modalReserva').style.display = 'none';
-}
-// Cargar reservas desde Google Sheets
-function cargarReservas() {
-if(SCRIPT_URL === "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT") {
-document.getElementById('lista-reservas').innerHTML = <tr><td colspan="4" style="text-align:center; color:#888;">Aún no hay fechas registradas (Pendiente conectar Google Sheets).</td></tr>;
-return;
-}
-fetch(SCRIPT_URL)
-.then(res => res.json())
-.then(data => {
-const tbody = document.getElementById('lista-reservas');
-tbody.innerHTML = '';
-if (data.length === 0) {
-tbody.innerHTML = 'Aún no hay fechas reservadas. ¡Sé el primero en agendar!';
-return;
-}
-data.forEach(fila => {
-tbody.innerHTML += `
-${fila.fecha}
-${fila.capilla}${fila.taller}\({fila.unidad} (\){fila.lider})`;
-});
-})
-.catch(err => console.error(err));
-}
-// Enviar nueva reserva
-document.getElementById('formReserva').addEventListener('submit', function(e) {
-e.preventDefault();
-if(SCRIPT_URL === "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT") {
-alert("Falta configurar el enlace de Google Sheets (Paso 2).");
-return;
-}
-const btn = document.getElementById('btnEnviar');
-btn.disabled = true;
-btn.innerText = "Guardando propuesta...";
-const datos = {
-fecha: document.getElementById('inputFecha').value,
-capilla: document.getElementById('inputCapilla').value,
-taller: document.getElementById('inputTaller').value,
-unidad: document.getElementById('inputUnidad').value,
-lider: document.getElementById('inputLider').value
-};
-fetch(SCRIPT_URL, {
-method: 'POST',
-body: JSON.stringify(datos)
-})
-.then(res => res.json())
-.then(response => {
-alert("¡Propuesta registrada con éxito! Se ha enviado un aviso a los misioneros.");
-cerrarModal();
-document.getElementById('formReserva').reset();
-cargarReservas();
-})
-.catch(err => alert("Hubo un error al guardar. Inténtalo de nuevo."))
-.finally(() => {
-btn.disabled = false;
-btn.innerText = "Confirmar y Enviar Propuesta";
-});
-});
-cargarReservas();
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "card";
+            tarjeta.innerHTML = `
+                <div>
+                    <span class="badge">${escaparHTML(t.modalidad)}</span>
+                    <h3>${escaparHTML(t.titulo)}</h3>
+                    <p><strong>Propósito:</strong> ${escaparHTML(t.proposito)}</p>
+                    <p><strong>Duración:</strong> ${escaparHTML(t.duracion)}</p>
+                    <p><strong>Beneficios:</strong> ${escaparHTML(t.beneficios)}</p>
+                    <p><strong>Quiénes asisten:</strong> ${escaparHTML(t.asistentes)}</p>
+                    ${notaHTML}
+                </div>
+                <button type="button" class="btn-reservar" data-titulo="${escaparHTML(t.titulo)}">
+                    Sugerir Fecha y Capilla
+                </button>
+            `;
 
----
+            tarjeta.querySelector(".btn-reservar").addEventListener("click", function () {
+                abrirModal(t.titulo);
+            });
 
-### Paso 2: Conectar con Google Sheets para recibir avisos por correo
+            contenedor.appendChild(tarjeta);
+        });
+    }
 
-Para que se guarden las fechas y **recibas un correo electrónico cada vez que un líder agende**:
+    function abrirModal(titulo) {
+        document.getElementById("inputTaller").value = titulo;
+        document.getElementById("modalReserva").style.display = "flex";
+    }
 
-1. Entra en [Google Sheets](https://sheets.google.com "Google Sheets") y crea una hoja nueva en blanco.
-2. En la fila 1, escribe estos encabezados exactos en las columnas A, B, C, D y E:
-   `Fecha` | `Capilla` | `Taller` | `Unidad` | `Lider`
-3. En el menú superior, haz clic en **Extensiones > Apps Script**.
-4. Borra todo el código que aparece y pega este (cambiando `tu_correo@gmail.com` por tu email real):
+    function cerrarModal() {
+        document.getElementById("modalReserva").style.display = "none";
+    }
 
-```javascript
-function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = sheet.getDataRange().getValues();
-  var reservas = [];
-  for (var i = 1; i < data.length; i++) {
-    reservas.push({
-      fecha: data[i][0],
-      capilla: data[i][1],
-      taller: data[i][2],
-      unidad: data[i][3],
-      lider: data[i][4]
+    window.addEventListener("click", function (event) {
+        const modal = document.getElementById("modalReserva");
+        if (event.target === modal) {
+            cerrarModal();
+        }
     });
-  }
-  return ContentService.createTextOutput(JSON.stringify(reservas)).setMimeType(ContentService.MimeType.JSON);
-}
 
-function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var datos = JSON.parse(e.postData.contents);
-  
-  sheet.appendRow([datos.fecha, datos.capilla, datos.taller, datos.unidad, datos.lider]);
-  
-  // Aviso por correo electrónico
-  var correoDestino = "tu_correo@gmail.com"; // <-- PON AQUÍ TU CORREO
-  var asunto = "Nueva propuesta de Taller: " + datos.taller;
-  var mensaje = "Un líder ha propuesto una fecha:\n\n" +
-                "Taller/Devocional: " + datos.taller + "\n" +
-                "Fecha sugerida: " + datos.fecha + "\n" +
-                "Capilla: " + datos.capilla + "\n" +
-                "Unidad: " + datos.unidad + "\n" +
-                "Líder: " + datos.lider;
-                
-  MailApp.sendEmail(correoDestino, asunto, mensaje);
-  
-  return ContentService.createTextOutput(JSON.stringify({"status": "ok"})).setMimeType(ContentService.MimeType.JSON);
-}
+    function cargarReservas() {
+        const tbody = document.getElementById("lista-reservas");
+
+        if (!SCRIPT_URL || SCRIPT_URL === "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT") {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="text-align:center; color:#888;">
+                        Aún no hay fechas registradas (Pendiente conectar Google Sheets).
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        fetch(SCRIPT_URL)
+            .then(res => {
+                if (!res.ok) throw new Error("Error HTTP " + res.status);
+                return res.json();
+            })
+            .then(data => {
+                tbody.innerHTML = "";
+                if (!Array.isArray(data) || data.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" style="text-align:center; color:#666;">
+                                Aún no hay fechas reservadas. ¡Sé el primero en agendar!
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                data.forEach(fila => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${escaparHTML(fila.fecha)}</td>
+                        <td>${escaparHTML(fila.capilla)}</td>
+                        <td>${escaparHTML(fila.taller)}</td>
+                        <td>${escaparHTML(fila.unidad)} (${escaparHTML(fila.lider)})</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            })
+            .catch(err => {
+                console.error("Error cargando reservas:", err);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align:center; color:#b00020;">
+                            No se pudieron cargar las fechas. Revisa la URL o permisos de Google Apps Script.
+                        </td>
+                    </tr>
+                `;
+            });
+    }
+
+    document.getElementById("formReserva").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (!SCRIPT_URL || SCRIPT_URL === "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT") {
+            alert("Falta configurar el enlace de Google Sheets (SCRIPT_URL).");
+            return;
+        }
+
+        const btn = document.getElementById("btnEnviar");
+        btn.disabled = true;
+        btn.innerText = "Guardando propuesta...";
+
+        const datos = {
+            fecha: document.getElementById("inputFecha").value,
+            capilla: document.getElementById("inputCapilla").value.trim(),
+            taller: document.getElementById("inputTaller").value.trim(),
+            unidad: document.getElementById("inputUnidad").value.trim(),
+            lider: document.getElementById("inputLider").value.trim()
+        };
+
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(datos)
+        })
+            .then(res => {
+                if (!res.ok) throw new Error("Error HTTP " + res.status);
+                return res.json();
+            })
+            .then(() => {
+                alert("¡Propuesta registrada con éxito! Se ha enviado un aviso a los misioneros.");
+                cerrarModal();
+                document.getElementById("formReserva").reset();
+                cargarReservas();
+            })
+            .catch(err => {
+                console.error("Error guardando reserva:", err);
+                alert("Hubo un error al guardar. Inténtalo de nuevo.");
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerText = "Confirmar y Enviar Propuesta";
+            });
+    });
+
+    renderizarCatalogo();
+    cargarReservas();
+</script>
+
+</body>
+</html>
