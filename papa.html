@@ -485,6 +485,24 @@
     renderizarCatalogo();
     cargarReservas();
 </script>
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = sheet.getDataRange().getValues();
+  var reservas = [];
+  for (var i = 1; i < data.length; i++) {
+    if (!data[i][0] && !data[i][1] && !data[i][2]) continue;
+    reservas.push({
+      fecha: data[i][0],
+      capilla: data[i][1],
+      taller: data[i][2],
+      unidad: data[i][3],
+      lider: data[i][4]
+    });
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify(reservas))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
 </body>
 </html>
