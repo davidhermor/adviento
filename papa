@@ -251,22 +251,3 @@
 </div>
 
 <script>
-    // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (Ver Paso 2)
-    const SCRIPT_URL = "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT";
-
-    // DATOS EXTRAÍDOS DE TU EXCEL
-    const talleres = [
-        {
-            titulo: "Taller Acelerado Búsqueda de Empleo",
-            modalidad: "Únicamente presencial",
-            proposito: "Proporcionar a los asistentes técnicas y recursos para acceder a las opciones de empleo. Conocer las estrategias de la competencia laboral, cómo elaborar un buen currículum, una presentación personal productiva y conseguir una entrevista adecuada.",
-            duracion: "Taller empleo: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
-            beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo para la Educación reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
-            asistentes: "Miembros y amigos adultos (menores de 18 años con autorización paterna). El Consejo asignado está invitado.",
-            nota: ""
-        },
-        {
-            titulo: "Taller de Educación y Orientación Académica",
-            modalidad: "Únicamente presencial",
-            proposito: "Mostrar a los jóvenes adultos las posibilidades y opciones académicas, costos y trámites (Universidades, Centros de formación). Mostrar la fe como motivo de acción y la confianza en el Señor a través de la obediencia.",
-            duracion: "Taller Educación y Orientación: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
