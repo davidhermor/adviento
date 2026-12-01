@@ -304,7 +304,7 @@
             </div>
             <div class="form-group">
                 <label>Barrio o Estaca:</label>
-                <input type="text" id="inputUnidad" name="unidad" required placeholder="Ej. Barrio Manresa / Estaca Barcelona">
+                <input type="text" id="inputUnidad" name="unidad" required placeholder="Ej. Rama Manresa / Estaca Lleida">
             </div>
             <div class="form-group">
                 <label>Capilla propuesta:</label>
@@ -321,14 +321,45 @@
 </div>
 
 <script>
-    const SCRIPT_URL = "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBf-pHZvgG-mf_TcBQZMvGSFLnJbOtSPV3P6urGVD4t4ww-JVBqXG8tviD-pEhpymQOw/exec";
+
+    // Función auxiliar para generar banners ilustrados únicos y nítidos en cada tarjeta
+    function crearBannerSVG(fondo1, fondo2, acento, tituloCorto, subtitulo, iconoSVG) {
+        const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+            <defs>
+                <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="${fondo1}"/>
+                    <stop offset="100%" stop-color="${fondo2}"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="360" fill="url(#g)"/>
+            <circle cx="710" cy="60" r="140" fill="${acento}" fill-opacity="0.14"/>
+            <circle cx="110" cy="330" r="170" fill="${acento}" fill-opacity="0.10"/>
+            <g transform="translate(65, 85)">
+                <rect x="0" y="0" width="160" height="160" rx="28" fill="#ffffff" fill-opacity="0.14"/>
+                ${iconoSVG}
+            </g>
+            <text x="260" y="155" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">${tituloCorto}</text>
+            <text x="260" y="200" fill="#e2f1f8" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400">${subtitulo}</text>
+            <rect x="260" y="225" width="110" height="5" rx="3" fill="${acento}"/>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
     const talleres = [
         {
             titulo: "Taller Acelerado Búsqueda de Empleo",
             modalidad: "Únicamente presencial",
-            imagen: "https://elcandidatoidoneo.com/wp-content/uploads/2014/07/preparaci%C3%B3n-de-la-entrevista.jpg",
-            imagenAlt: "Preparación de entrevista laboral y revisión de expediente profesional",
+            imagen: crearBannerSVG(
+                "#0b4f6c", "#14749c", "#66d2ff",
+                "Búsqueda de Empleo",
+                "Currículum, entrevistas y Fondo Perpetuo",
+                `<rect x="35" y="55" width="90" height="65" rx="10" fill="none" stroke="#ffffff" stroke-width="7"/>
+                 <path d="M62 55 V42 C62 36 67 32 73 32 H87 C93 32 98 36 98 42 V55" fill="none" stroke="#ffffff" stroke-width="7"/>
+                 <line x1="35" y1="84" x2="125" y2="84" stroke="#66d2ff" stroke-width="6"/>`
+            ),
+            imagenAlt: "Ilustración de maletín profesional para Taller Acelerado Búsqueda de Empleo",
             proposito: "Proporcionar a los asistentes técnicas y recursos para acceder a las opciones de empleo. Conocer las estrategias de la competencia laboral, cómo elaborar un buen currículum, una presentación personal productiva y conseguir una entrevista adecuada.",
             duracion: "Taller empleo: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
             beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo para la Educación reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
@@ -338,8 +369,15 @@
         {
             titulo: "Taller de Educación y Orientación Académica",
             modalidad: "Únicamente presencial",
-            imagen: "https://universoabierto.org/wp-content/uploads/2017/03/students_studying_in_university_library.jpg",
-            imagenAlt: "Estudiantes consultando materiales y estudiando en una biblioteca universitaria",
+            imagen: crearBannerSVG(
+                "#184e77", "#1e6091", "#ffd166",
+                "Educación y Orientación",
+                "Opciones académicas y Fondo Perpetuo",
+                `<polygon points="80,35 135,62 80,89 25,62" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+                 <path d="M47 75 V105 C47 118 113 118 113 105 V75" fill="none" stroke="#ffd166" stroke-width="7"/>
+                 <line x1="130" y1="65" x2="130" y2="108" stroke="#ffffff" stroke-width="6"/>`
+            ),
+            imagenAlt: "Ilustración de birrete académico para Taller de Educación y Orientación Académica",
             proposito: "Mostrar a los jóvenes adultos las posibilidades y opciones académicas, costos y trámites (Universidades, Centros de formación). Mostrar la fe como motivo de acción y la confianza en el Señor a través de la obediencia.",
             duracion: "Taller Educación y Orientación: 10:00 a 17:00. Clase del Fondo Perpetuo para la Educación: 17:00 a 18:00.",
             beneficios: "Quienes asisten al taller y a la clase siguiente del Fondo Perpetuo reciben dos certificados, requisito imprescindible para solicitar el préstamo del Fondo Perpetuo.",
@@ -349,8 +387,15 @@
         {
             titulo: "Devocional: BYU Pathway",
             modalidad: "Únicamente presencial",
-            imagen: "https://www.churchofjesuschrist.org/imgs/b42fb8e513a611ef810ceeeeac1e1bfbd6b8bda8/full/800%2C/0/default",
-            imagenAlt: "Templo de Barcelona de La Iglesia de Jesucristo de los Santos de los Últimos Días",
+            imagen: crearBannerSVG(
+                "#002e5d", "#005596", "#c59b27",
+                "BYU-Pathway Worldwide",
+                "Educación superior accesible con BYU-Idaho",
+                `<rect x="22" y="42" width="116" height="76" rx="14" fill="#ffffff"/>
+                 <text x="80" y="78" text-anchor="middle" fill="#002e5d" font-family="Georgia, serif" font-size="30" font-weight="700">BYU</text>
+                 <text x="80" y="103" text-anchor="middle" fill="#005596" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">PATHWAY</text>`
+            ),
+            imagenAlt: "Emblema institucional de BYU-Pathway Worldwide",
             proposito: "Mostrar las opciones y posibilidades del programa BYU Pathway. Conocer los procesos, diferentes titulaciones y certificados disponibles, su utilidad y las posibilidades de convalidación.",
             duracion: "10:00 a 14:00 (4 horas).",
             beneficios: "Ideal para quien desee estudiar una carrera universitaria más económica a través de BYU-Idaho; muy válida para encontrar empleo y servir de puente a otra universidad.",
@@ -360,8 +405,14 @@
         {
             titulo: "Devocional: Todos los Recursos de Bienestar y Autosuficiencia",
             modalidad: "Preferentemente presencial",
-            imagen: "https://www.churchofjesuschrist.org/imgs/b42fb8e513a611ef810ceeeeac1e1bfbd6b8bda8/full/800%2C/0/default",
-            imagenAlt: "Templo de Barcelona de La Iglesia de Jesucristo de los Santos de los Últimos Días",
+            imagen: crearBannerSVG(
+                "#1b4332", "#2d6a4f", "#95d5b2",
+                "Bienestar y Autosuficiencia",
+                "Recursos de la Iglesia para Consejos de Barrio",
+                `<circle cx="80" cy="80" r="46" fill="none" stroke="#ffffff" stroke-width="7"/>
+                 <path d="M55 83 L73 101 L108 62" fill="none" stroke="#95d5b2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`
+            ),
+            imagenAlt: "Ilustración de Bienestar y Autosuficiencia para Consejos de Barrio",
             proposito: "Mostrar todos los recursos disponibles para el Bienestar y la Autosuficiencia de los miembros: cómo se desarrollan, tiempos, quiénes los llevan a cabo, en qué consisten y a qué perfil de ayuda va mejor cada uno.",
             duracion: "1 hora y media.",
             beneficios: "Conocer en detalle los recursos disponibles para el bienestar y la autosuficiencia de miembros y amigos, y reconocer su capacidad de ayuda.",
@@ -371,8 +422,16 @@
         {
             titulo: "Taller al liderazgo: Formulario 'Plan de Autosuficiencia' y 'Guía del obispo'",
             modalidad: "Presencial o Online",
-            imagen: "https://universoabierto.org/wp-content/uploads/2017/03/students_studying_in_university_library.jpg",
-            imagenAlt: "Revisión de guías y planes de estudio en mesa de trabajo",
+            imagen: crearBannerSVG(
+                "#2b3a67", "#496a81", "#80ced7",
+                "Plan de Autosuficiencia",
+                "Uso práctico con la Guía del Obispo",
+                `<rect x="42" y="30" width="76" height="100" rx="8" fill="none" stroke="#ffffff" stroke-width="7"/>
+                 <line x1="58" y1="58" x2="102" y2="58" stroke="#80ced7" stroke-width="6" stroke-linecap="round"/>
+                 <line x1="58" y1="80" x2="102" y2="80" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+                 <line x1="58" y1="102" x2="88" y2="102" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>`
+            ),
+            imagenAlt: "Ilustración de formularios Plan de Autosuficiencia y Guía del Obispo",
             proposito: "Mostrar y enseñar cómo utilizar los dos formularios: 'Plan de Autosuficiencia' y 'Guía del obispo para el Plan de Autosuficiencia', tratando ejemplos prácticos de su uso tanto por el liderazgo como por los miembros necesitados.",
             duracion: "1 hora y media.",
             beneficios: "Los líderes del Barrio (Obispo, Pte. de Cuórum y Pta. Sociedad de Socorro) reconocen la importancia de estos formularios y cómo hacer un seguimiento eficaz.",
@@ -382,8 +441,16 @@
         {
             titulo: "Plan familiar, de Barrio y de Estaca para emergencias (Mochila 72 horas)",
             modalidad: "Únicamente presencial",
-            imagen: "https://img.pccomponentes.com/pcblog/1744063200000/kiteem2.jpg",
-            imagenAlt: "Guía visual de kit y mochila de emergencia de 72 horas con agua, linterna, botiquín y suministros",
+            imagen: crearBannerSVG(
+                "#7f2929", "#a63a3a", "#ffbe76",
+                "Emergencias y Mochila 72h",
+                "Plan Familiar, de Barrio y de Estaca",
+                `<rect x="46" y="46" width="68" height="82" rx="16" fill="none" stroke="#ffffff" stroke-width="7"/>
+                 <path d="M64 46 V35 C64 30 68 27 73 27 H87 C92 27 96 30 96 35 V46" fill="none" stroke="#ffffff" stroke-width="6"/>
+                 <line x1="80" y1="70" x2="80" y2="104" stroke="#ffbe76" stroke-width="8" stroke-linecap="round"/>
+                 <line x1="63" y1="87" x2="97" y2="87" stroke="#ffbe76" stroke-width="8" stroke-linecap="round"/>`
+            ),
+            imagenAlt: "Ilustración de mochila de emergencia de 72 horas y primeros auxilios",
             proposito: "Aprender a elaborar un Plan de Emergencia Familiar, de Barrio y de Estaca. Preparar planes de evacuación, formar comités adecuados a la zona geográfica y ver ejemplos de mochilas de 72 horas según cada unidad familiar.",
             duracion: "2 horas.",
             beneficios: "Concienciar a los miembros sobre la necesidad de tener un Plan, siguiendo el consejo de las Autoridades Generales de la Iglesia y de las autoridades civiles de la Comunidad Europea.",
@@ -393,8 +460,16 @@
         {
             titulo: "Capacitación a Especialistas de Autosuficiencia de Estaca y Barrio",
             modalidad: "Únicamente presencial",
-            imagen: "https://elcandidatoidoneo.com/wp-content/uploads/2014/07/preparaci%C3%B3n-de-la-entrevista.jpg",
-            imagenAlt: "Capacitación y coordinación para especialistas y líderes de autosuficiencia",
+            imagen: crearBannerSVG(
+                "#004b6b", "#007791", "#7bdff2",
+                "Especialistas de Autosuficiencia",
+                "Capacitación para líderes de Estaca y Barrio",
+                `<circle cx="62" cy="60" r="16" fill="none" stroke="#ffffff" stroke-width="6"/>
+                 <circle cx="102" cy="64" r="13" fill="none" stroke="#7bdff2" stroke-width="6"/>
+                 <path d="M36 114 C36 95 88 95 88 114" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+                 <path d="M84 114 C84 99 122 99 122 114" fill="none" stroke="#7bdff2" stroke-width="6" stroke-linecap="round"/>`
+            ),
+            imagenAlt: "Ilustración de capacitación y apoyo de especialistas de autosuficiencia",
             proposito: "Mostrar con sumo detalle las responsabilidades de los Especialistas de Autosuficiencia de Barrio y Estaca, y cómo pueden ayudar y colaborar con el liderazgo y con el Consejo de Barrio.",
             duracion: "1 hora y media.",
             beneficios: "Conocer las asignaciones y cómo gestionarlas. Sentirse realizado viendo que a través de su conocimiento muchos pueden ser ayudados y consolados.",
@@ -425,7 +500,7 @@
             tarjeta.className = "card";
             tarjeta.innerHTML = `
                 <div class="card-img-wrap">
-                    <img class="card-img" src="${escaparHTML(t.imagen)}" alt="${escaparHTML(t.imagenAlt)}" loading="lazy">
+                    <img class="card-img" src="${t.imagen}" alt="${escaparHTML(t.imagenAlt)}">
                 </div>
                 <div class="card-body">
                     <div>
