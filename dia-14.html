@@ -383,7 +383,6 @@
         <!-- ZONA DE IMAGEN DEL DÍA 14: cuando subas tu imagen a GitHub, reemplaza src="img/dia-14.jpg" -->
         <aside class="marco-imagen">
           <img id="imgDia" src="dia-14.jpg" alt="Ilustración para el 14 de diciembre" ... />
-               onerror="this.style.display='none'; document.getElementById('placeholderImg').style.display='block';" />
           <div class="marcador-imagen-vacio" id="placeholderImg" style="display:none;">
             <strong>Imagen del 14 de diciembre</strong>
             <span>Sube tu imagen a GitHub (ej. <code>dia-14.jpg</code>)</span>
@@ -607,6 +606,32 @@ ${texto}`;
   if (lineas.length === 0) return;
 
   contenedor.innerHTML = lineas
+    .map((linea) => {
+      const match = linea.match(/^(\d+(?::\d+)?)\s+(.*)$/);
+      if (match) {
+        return `<p class="versiculo-item"><span class="num-versiculo">${match[1]}</span>${match[2]}</p>`;
+      }
+      return `<p class="versiculo-item">${linea}</p>`;
+    })
+    .join("");
+})();
+    (function formatearVersiculos() {
+  const contenedor = document.getElementById("textoEscritura");
+  if (!contenedor) return;
+
+  const textoBruto = contenedor.innerText
+    .replace(/\r?\n/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!textoBruto) return;
+
+  // Separa cuando encuentra un número de versículo (ej. "14 ", "6 ", "53:1 ")
+  const partes = textoBruto.split(/(?=(?:\d+:\d+|\d+)\s+[A-ZÁÉÍÓÚÑ¿¡])/g);
+
+  contenedor.innerHTML = partes
+    .map((p) => p.trim())
+    .filter(Boolean)
     .map((linea) => {
       const match = linea.match(/^(\d+(?::\d+)?)\s+(.*)$/);
       if (match) {
