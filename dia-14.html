@@ -382,11 +382,11 @@
 
         <!-- ZONA DE IMAGEN DEL DÍA 14: cuando subas tu imagen a GitHub, reemplaza src="img/dia-14.jpg" -->
         <aside class="marco-imagen">
-          <img id="imgDia" src="img/dia-14.jpg" alt="Ilustración para el 14 de diciembre"
+          <img id="imgDia" src="dia-14.jpg" alt="Ilustración para el 14 de diciembre" ... />
                onerror="this.style.display='none'; document.getElementById('placeholderImg').style.display='block';" />
           <div class="marcador-imagen-vacio" id="placeholderImg" style="display:none;">
             <strong>Imagen del 14 de diciembre</strong>
-            <span>Sube tu imagen a GitHub (ej. <code>img/dia-14.jpg</code>) y dime su nombre para enlazarla aquí.</span>
+            <span>Sube tu imagen a GitHub (ej. <code>dia-14.jpg</code>)</span>
           </div>
         </aside>
       </div>
@@ -424,7 +424,6 @@
 12 Por tanto, yo le daré parte con los grandes, y con los poderosos repartirá el botín; porque derramó su vida hasta la muerte y fue contado con los transgresores, habiendo él llevado el pecado de muchos e intercedido por los transgresores.
             
             <div class="cuerpo-escritura" id="textoEscritura">
-              <p><em>[Pega aquí los versículos completos de Isaías 7:14–15; 9:6–7; 53.]</em></p>
             </div>
           </div>
         </section>
@@ -566,6 +565,21 @@ ${texto}`;
             h1 { color: #460c19; text-align: center; margin-bottom: 0.25rem; }
             .sub { text-align: center; color: #5d484e; margin-bottom: 2rem; font-style: italic; }
             @media print { body { margin: 1cm; } }
+.versiculo-item {
+  margin-bottom: 0.7rem;
+}
+
+.num-versiculo {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--granate);
+  background: rgba(207, 162, 62, 0.22);
+  border-radius: 6px;
+  padding: 0.1rem 0.42rem;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+}
           </style>
         </head>
         <body>
@@ -580,6 +594,28 @@ ${texto}`;
     });
 
     actualizarBotonCompletado();
+
+    (function formatearVersiculos() {
+  const contenedor = document.getElementById("textoEscritura");
+  if (!contenedor) return;
+
+  const lineas = contenedor.innerText
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lineas.length === 0) return;
+
+  contenedor.innerHTML = lineas
+    .map((linea) => {
+      const match = linea.match(/^(\d+(?::\d+)?)\s+(.*)$/);
+      if (match) {
+        return `<p class="versiculo-item"><span class="num-versiculo">${match[1]}</span>${match[2]}</p>`;
+      }
+      return `<p class="versiculo-item">${linea}</p>`;
+    })
+    .join("");
+})();
   </script>
 </body>
 </html>
