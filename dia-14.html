@@ -248,8 +248,20 @@
       color: var(--texto);
     }
 
-    .cuerpo-escritura p {
-      margin-bottom: 0.85rem;
+    .versiculo-item {
+      margin-bottom: 0.75rem;
+    }
+
+    .num-versiculo {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--granate);
+      background: rgba(207, 162, 62, 0.22);
+      border-radius: 6px;
+      padding: 0.1rem 0.42rem;
+      margin-right: 0.45rem;
+      vertical-align: middle;
     }
 
     .cita-lider {
@@ -380,9 +392,9 @@
           </div>
         </div>
 
-        <!-- ZONA DE IMAGEN DEL DÍA 14: cuando subas tu imagen a GitHub, reemplaza src="img/dia-14.jpg" -->
         <aside class="marco-imagen">
-          <img id="imgDia" src="dia-14.jpg" alt="Ilustración para el 14 de diciembre" ... />
+          <img id="imgDia" src="dia-14.jpg" alt="Ilustración para el 14 de diciembre"
+               onerror="this.style.display='none'; document.getElementById('placeholderImg').style.display='block';" />
           <div class="marcador-imagen-vacio" id="placeholderImg" style="display:none;">
             <strong>Imagen del 14 de diciembre</strong>
             <span>Sube tu imagen a GitHub (ej. <code>dia-14.jpg</code>)</span>
@@ -405,9 +417,10 @@
               <a class="btn btn-claro" href="https://www.churchofjesuschrist.org/study/scriptures/ot/isa/7?lang=spa" target="_blank" rel="noopener">Leer en Biblioteca del Evangelio →</a>
             </div>
 
-           14 Por tanto, el Señor mismo os dará señal: He aquí que una virgen concebirá, y dará a luz un hijo y llamará su nombre Emanuel.
-            15 Comerá mantequilla y miel, para que sepa desechar lo malo y escoger lo bueno.
-            6 Porque un niño nos es nacido, hijo nos es dado; y el principado estará sobre su hombro; y se llamará su nombre Admirable, Consejero, Dios fuerte, Padre eterno, Príncipe de paz.
+            <div class="cuerpo-escritura" id="textoEscritura">
+14 Por tanto, el Señor mismo os dará señal: He aquí que una virgen concebirá, y dará a luz un hijo y llamará su nombre Emanuel.
+15 Comerá mantequilla y miel, para que sepa desechar lo malo y escoger lo bueno.
+6 Porque un niño nos es nacido, hijo nos es dado; y el principado estará sobre su hombro; y se llamará su nombre Admirable, Consejero, Dios fuerte, Padre eterno, Príncipe de paz.
 7 El aumento de su dominio y la paz no tendrán fin, sobre el trono de David y sobre su reino, disponiéndolo y confirmándolo en juicio y en justicia desde ahora y para siempre. El celo de Jehová de los ejércitos hará esto.
 53:1 ¿Quién ha creído nuestro mensaje? ¿Y a quién se ha manifestado el brazo de Jehová?
 2 Porque subirá cual renuevo delante de él y como raíz de tierra seca; no hay parecer en él ni hermosura; y cuando le veamos, no habrá en él atractivo para que le deseemos.
@@ -421,8 +434,6 @@
 10 Con todo eso, Jehová quiso quebrantarlo, sujetándole a padecimiento. Cuando haya puesto su alma como ofrenda por la culpa, verá su linaje, prolongará sus días, y la voluntad de Jehová prosperará en su mano.
 11 Por la aflicción de su alma verá y quedará satisfecho; por su conocimiento mi siervo justo justificará a muchos, y él llevará las iniquidades de ellos.
 12 Por tanto, yo le daré parte con los grandes, y con los poderosos repartirá el botín; porque derramó su vida hasta la muerte y fue contado con los transgresores, habiendo él llevado el pecado de muchos e intercedido por los transgresores.
-            
-            <div class="cuerpo-escritura" id="textoEscritura">
             </div>
           </div>
         </section>
@@ -518,10 +529,7 @@
 
     document.getElementById("btnDescargarDia").addEventListener("click", () => {
       const texto = areaNota.value.trim() || "(Sin anotaciones registradas para este día)";
-      const contenido = `Preparando el corazón para la Navidad
-${FECHA_TEXTO} (${REF_TEXTO})
-
-${texto}`;
+      const contenido = `Preparando el corazón para la Navidad\n${FECHA_TEXTO} (${REF_TEXTO})\n\n${texto}`;
       const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -542,8 +550,7 @@ ${texto}`;
       const bloques = Object.keys(TITULOS_DIAS).map((d) => {
         const raw = (notas[d] || "").trim();
         const seguro = raw
-          ? raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/
-/g, "<br>")
+          ? raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")
           : "<em>Sin notas guardadas para este día.</em>";
         return `
           <section style="margin-bottom:1.4rem; padding-bottom:1rem; border-bottom:1px solid #dec99a; page-break-inside:avoid;">
@@ -564,21 +571,6 @@ ${texto}`;
             h1 { color: #460c19; text-align: center; margin-bottom: 0.25rem; }
             .sub { text-align: center; color: #5d484e; margin-bottom: 2rem; font-style: italic; }
             @media print { body { margin: 1cm; } }
-.versiculo-item {
-  margin-bottom: 0.7rem;
-}
-
-.num-versiculo {
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--granate);
-  background: rgba(207, 162, 62, 0.22);
-  border-radius: 6px;
-  padding: 0.1rem 0.42rem;
-  margin-right: 0.45rem;
-  vertical-align: middle;
-}
           </style>
         </head>
         <body>
@@ -595,52 +587,30 @@ ${texto}`;
     actualizarBotonCompletado();
 
     (function formatearVersiculos() {
-  const contenedor = document.getElementById("textoEscritura");
-  if (!contenedor) return;
+      const contenedor = document.getElementById("textoEscritura");
+      if (!contenedor) return;
 
-  const lineas = contenedor.innerText
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter(Boolean);
+      const textoBruto = contenedor.innerText
+        .replace(/\r?\n/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
 
-  if (lineas.length === 0) return;
+      if (!textoBruto) return;
 
-  contenedor.innerHTML = lineas
-    .map((linea) => {
-      const match = linea.match(/^(\d+(?::\d+)?)\s+(.*)$/);
-      if (match) {
-        return `<p class="versiculo-item"><span class="num-versiculo">${match[1]}</span>${match[2]}</p>`;
-      }
-      return `<p class="versiculo-item">${linea}</p>`;
-    })
-    .join("");
-})();
-    (function formatearVersiculos() {
-  const contenedor = document.getElementById("textoEscritura");
-  if (!contenedor) return;
+      const partes = textoBruto.split(/(?=(?:\d+:\d+|\d+)\s+[A-ZÁÉÍÓÚÑ¿¡])/g);
 
-  const textoBruto = contenedor.innerText
-    .replace(/\r?\n/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  if (!textoBruto) return;
-
-  // Separa cuando encuentra un número de versículo (ej. "14 ", "6 ", "53:1 ")
-  const partes = textoBruto.split(/(?=(?:\d+:\d+|\d+)\s+[A-ZÁÉÍÓÚÑ¿¡])/g);
-
-  contenedor.innerHTML = partes
-    .map((p) => p.trim())
-    .filter(Boolean)
-    .map((linea) => {
-      const match = linea.match(/^(\d+(?::\d+)?)\s+(.*)$/);
-      if (match) {
-        return `<p class="versiculo-item"><span class="num-versiculo">${match[1]}</span>${match[2]}</p>`;
-      }
-      return `<p class="versiculo-item">${linea}</p>`;
-    })
-    .join("");
-})();
+      contenedor.innerHTML = partes
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((linea) => {
+          const match = linea.match(/^(\d+(?::\d+)?)\s+(.*)$/);
+          if (match) {
+            return `<p class="versiculo-item"><span class="num-versiculo">${match[1]}</span>${match[2]}</p>`;
+          }
+          return `<p class="versiculo-item">${linea}</p>`;
+        })
+        .join("");
+    })();
   </script>
 </body>
 </html>
