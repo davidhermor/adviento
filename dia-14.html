@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14 de diciembre · Preparando el corazón para la Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --granate-oscuro: #180308;
+      --granate: #460c19;
+      --granate-medio: #631325;
+      --oro: #cfa23e;
+      --oro-claro: #f0d58c;
+      --oro-suave: #fbf0cf;
+      --marfil: #faf6ef;
+      --tarjeta: #fffdf9;
+      --texto: #231317;
+      --texto-tenue: #5d484e;
+      --borde: rgba(207, 162, 62, 0.4);
+      --sombra: 0 20px 44px rgba(24, 3, 8, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--marfil);
+      color: var(--texto);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    .cabecera-hero {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(240, 213, 140, 0.16), transparent 58%),
+        linear-gradient(170deg, var(--granate-oscuro) 0%, var(--granate) 52%, #2b0710 100%);
+      color: #fffdf9;
+      padding: 2.2rem 1.25rem 4rem;
+      text-align: center;
+      border-bottom: 2px solid var(--oro);
+    }
+
+    .barra-superior {
+      max-width: 980px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .enlace-volver {
+      color: var(--oro-claro);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(240, 213, 140, 0.4);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .enlace-volver:hover {
+      background: rgba(240, 213, 140, 0.16);
+    }
+
+    .etiqueta-jornada {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oro-suave);
+    }
+
+    .cabecera-hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitulo-hero {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--oro-suave);
+      font-size: 0.98rem;
+    }
+
+    .contenedor {
+      max-width: 980px;
+      margin: -2.4rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .tarjeta-principal {
+      background: var(--tarjeta);
+      border: 1.5px solid var(--borde);
+      border-radius: 22px;
+      box-shadow: var(--sombra);
+      overflow: hidden;
+    }
+
+    .portada-dia {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    @media (max-width: 780px) {
+      .portada-dia { grid-template-columns: 1fr; }
+    }
+
+    .info-dia {
+      padding: 2.1rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .fecha-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--oro);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-dia h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      color: var(--granate);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .resumen-dia {
+      color: var(--texto-tenue);
+      font-size: 0.98rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .marco-imagen {
+      background: linear-gradient(160deg, var(--granate-oscuro), var(--granate));
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-left: 1px solid var(--borde);
+      color: var(--oro-suave);
+      min-height: 240px;
+    }
+
+    @media (max-width: 780px) {
+      .marco-imagen {
+        border-left: none;
+        border-top: 1px solid var(--borde);
+      }
+    }
+
+    .marco-imagen img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid var(--oro-claro);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .marcador-imagen-vacio {
+      border: 1px dashed rgba(240, 213, 140, 0.5);
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem;
+      width: 100%;
+    }
+
+    .marcador-imagen-vacio strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--oro-claro);
+      margin-bottom: 0.35rem;
+    }
+
+    .marcador-imagen-vacio span {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .contenido-dia {
+      padding: 2.1rem 2.25rem;
+    }
+
+    .bloque {
+      margin-bottom: 2rem;
+    }
+
+    .bloque:last-child {
+      margin-bottom: 0;
+    }
+
+    .bloque h3 {
+      font-size: 1.55rem;
+      color: var(--granate);
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .caja-escritura {
+      background: rgba(207, 162, 62, 0.08);
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--oro);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .cabecera-escritura {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(207, 162, 62, 0.28);
+    }
+
+    .referencia-titulo {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--granate);
+    }
+
+    .cuerpo-escritura {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.22rem;
+      line-height: 1.8;
+      color: var(--texto);
+    }
+
+    .cuerpo-escritura p {
+      margin-bottom: 0.85rem;
+    }
+
+    .cita-lider {
+      background: rgba(70, 12, 25, 0.04);
+      border-left: 4px solid var(--granate);
+      border-radius: 0 14px 14px 0;
+      padding: 1.35rem 1.6rem;
+    }
+
+    .cita-lider blockquote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 0.65rem;
+    }
+
+    .cita-fuente {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--granate);
+    }
+
+    .cita-fuente a {
+      color: var(--granate);
+    }
+
+    .aviso-privacidad {
+      background: rgba(207, 162, 62, 0.13);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.86rem;
+      margin-bottom: 0.9rem;
+    }
+
+    textarea.area-diario {
+      width: 100%;
+      min-height: 150px;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      color: var(--texto);
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    textarea.area-diario:focus {
+      outline: none;
+      border-color: var(--oro);
+    }
+
+    .fila-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.9rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--oro);
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-granate {
+      background: linear-gradient(145deg, var(--granate-medio), var(--granate-oscuro));
+      color: var(--oro-claro);
+    }
+
+    .btn-claro {
+      background: var(--tarjeta);
+      color: var(--granate);
+    }
+
+    .btn-completado {
+      background: var(--oro);
+      color: var(--granate-oscuro);
+    }
+
+    .pie-navegacion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.3rem 2.25rem;
+      border-top: 1px solid var(--borde);
+      background: rgba(207, 162, 62, 0.06);
+    }
+  </style>
+</head>
+<body>
+  <header class="cabecera-hero">
+    <div class="barra-superior">
+      <a class="enlace-volver" href="index.html">← Volver al calendario</a>
+      <span class="etiqueta-jornada">Jornada 1 de 12 · 14 de diciembre</span>
+    </div>
+    <h1>Preparando el corazón para la Navidad</h1>
+    <p class="subtitulo-hero">Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento.</p>
+  </header>
+
+  <main class="contenedor">
+    <article class="tarjeta-principal">
+      <div class="portada-dia">
+        <div class="info-dia">
+          <div class="fecha-kicker">14 de diciembre</div>
+          <h2>El profeta Isaías predice la misión divina y el nacimiento del Salvador</h2>
+          <p class="resumen-dia">El profeta Isaías predice la misión divina y el nacimiento del Salvador y testifica de ambos.</p>
+          <div class="fila-botones">
+            <button type="button" class="btn btn-granate" id="btnCompletar">Marcar jornada como completada</button>
+          </div>
+        </div>
+
+        <!-- ZONA DE IMAGEN DEL DÍA 14: cuando subas tu imagen a GitHub, reemplaza src="img/dia-14.jpg" -->
+        <aside class="marco-imagen">
+          <img id="imgDia" src="img/dia-14.jpg" alt="Ilustración para el 14 de diciembre"
+               onerror="this.style.display='none'; document.getElementById('placeholderImg').style.display='block';" />
+          <div class="marcador-imagen-vacio" id="placeholderImg" style="display:none;">
+            <strong>Imagen del 14 de diciembre</strong>
+            <span>Sube tu imagen a GitHub (ej. <code>img/dia-14.jpg</code>) y dime su nombre para enlazarla aquí.</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="contenido-dia">
+        <section class="bloque">
+          <h3>Contexto histórico y narración</h3>
+          <p>Alrededor del año 735 a. C., el reino de Judá atravesaba una profunda crisis política y militar ante la alianza de Siria e Israel. En medio de la inquietud del rey Acaz, el profeta Isaías proclamó una señal que trascendía aquel momento histórico: una virgen concebiría y daría a luz un hijo cuyo nombre sería <strong>Emanuel</strong> («Dios con nosotros»).</p>
+          <p style="margin-top: 0.75rem;">Más adelante, en los capítulos 9 y 53, Isaías completó este retrato profético uniendo la esperanza del nacimiento del «Príncipe de Paz» con la misión expiatoria del Siervo sufriente que llevaría nuestras enfermedades y dolores.</p>
+        </section>
+
+        <section class="bloque">
+          <h3>Escritura del día</h3>
+          <div class="caja-escritura">
+            <div class="cabecera-escritura">
+              <span class="referencia-titulo">Isaías 7:14–15; 9:6–7; 53</span>
+              <a class="btn btn-claro" href="https://www.churchofjesuschrist.org/study/scriptures/ot/isa/7?lang=spa" target="_blank" rel="noopener">Leer en Biblioteca del Evangelio →</a>
+            </div>
+
+            <!-- =====================================================================
+                 PEGA AQUÍ EL TEXTO COMPLETO DE ISAÍAS 7:14–15; 9:6–7; 53
+                 ===================================================================== -->
+            <div class="cuerpo-escritura" id="textoEscritura">
+              <p><em>[Pega aquí los versículos completos de Isaías 7:14–15; 9:6–7; 53.]</em></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque">
+          <h3>Enseñanza de líderes</h3>
+          <div class="cita-lider">
+            <blockquote>“Al centrar nuestra vida en Cristo y en Su mensaje del Evangelio, podemos experimentar las plenas bendiciones del discipulado dondequiera que vivamos.”</blockquote>
+            <div class="cita-fuente">
+              Élder Michael Cziesla · “La sencillez en Cristo”, Conferencia General de octubre de 2025 ·
+              <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/10/26cziesla?lang=spa" target="_blank" rel="noopener">Discurso oficial</a> ·
+              <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque">
+          <h3>Mi diario de Adviento</h3>
+          <div class="aviso-privacidad">
+            🔒 <strong>Privacidad garantizada:</strong> Tus notas se guardan exclusivamente en la memoria local de este navegador y dispositivo. Nadie más puede verlas ni acceder a ellas.
+          </div>
+          <textarea class="area-diario" id="notaDia" placeholder="Escribe aquí tus pensamientos, impresiones o reflexiones familiares para el 14 de diciembre..."></textarea>
+          <div class="fila-botones">
+            <button type="button" class="btn btn-claro" id="btnDescargarDia">⬇ Descargar nota de este día</button>
+            <button type="button" class="btn btn-granate" id="btnExportarTodo">📄 Descargar todas las notas acumuladas (PDF)</button>
+            <span id="estadoGuardado" style="font-size:0.82rem; color:var(--texto-tenue);"></span>
+          </div>
+        </section>
+      </div>
+
+      <nav class="pie-navegacion" aria-label="Navegación entre jornadas">
+        <a class="btn btn-claro" href="index.html">← Calendario principal</a>
+        <a class="btn btn-granate" href="dia-15.html">Siguiente: 15 de diciembre →</a>
+      </nav>
+    </article>
+  </main>
+
+  <script>
+    const DIA_ACTUAL = 14;
+    const FECHA_TEXTO = "14 de diciembre";
+    const REF_TEXTO = "Isaías 7:14–15; 9:6–7; 53";
+    const CLAVE_COMPLETADOS = "adviento12_completados_v1";
+    const CLAVE_NOTAS = "adviento12_notas_v1";
+
+    const TITULOS_DIAS = {
+      14: "14 de diciembre — Isaías 7:14–15; 9:6–7; 53",
+      15: "15 de diciembre — 1 Nefi 11:9–33; 12:4–8",
+      16: "16 de diciembre — Mosíah 3:1–12, 20–21",
+      17: "17 de diciembre — Helamán 14",
+      18: "18 de diciembre — D. y C. 76:19–24, 40–42",
+      19: "19 de diciembre — Alma 7:7–13",
+      20: "20 de diciembre — Lucas 1",
+      21: "21 de diciembre — Lucas 2",
+      22: "22 de diciembre — Marcos 1–2:13",
+      23: "23 de diciembre — Mateo 1:18–25; 2",
+      24: "24 de diciembre — 3 Nefi 1:9–22",
+      25: "25 de diciembre — El Cristo viviente: El testimonio de los apóstoles"
+    };
+
+    function obtenerCompletados() {
+      return new Set(JSON.parse(localStorage.getItem(CLAVE_COMPLETADOS) || "[]"));
+    }
+
+    function obtenerNotas() {
+      return JSON.parse(localStorage.getItem(CLAVE_NOTAS) || "{}");
+    }
+
+    const btnCompletar = document.getElementById("btnCompletar");
+    function actualizarBotonCompletado() {
+      const hecho = obtenerCompletados().has(DIA_ACTUAL);
+      btnCompletar.textContent = hecho ? "✓ Jornada completada" : "Marcar jornada como completada";
+      btnCompletar.classList.toggle("btn-completado", hecho);
+    }
+
+    btnCompletar.addEventListener("click", () => {
+      const set = obtenerCompletados();
+      if (set.has(DIA_ACTUAL)) set.delete(DIA_ACTUAL);
+      else set.add(DIA_ACTUAL);
+      localStorage.setItem(CLAVE_COMPLETADOS, JSON.stringify([...set]));
+      actualizarBotonCompletado();
+    });
+
+    const areaNota = document.getElementById("notaDia");
+    const estadoGuardado = document.getElementById("estadoGuardado");
+    areaNota.value = obtenerNotas()[DIA_ACTUAL] || "";
+
+    areaNota.addEventListener("input", () => {
+      const notas = obtenerNotas();
+      notas[DIA_ACTUAL] = areaNota.value;
+      localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas));
+      estadoGuardado.textContent = "✓ Guardado automáticamente en tu navegador.";
+    });
+
+    document.getElementById("btnDescargarDia").addEventListener("click", () => {
+      const texto = areaNota.value.trim() || "(Sin anotaciones registradas para este día)";
+      const contenido = `Preparando el corazón para la Navidad
+${FECHA_TEXTO} (${REF_TEXTO})
+
+${texto}`;
+      const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `diario-adviento-${DIA_ACTUAL}-diciembre.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnExportarTodo").addEventListener("click", () => {
+      const notas = obtenerNotas();
+      const win = window.open("", "_blank", "width=820,height=900");
+      if (!win) {
+        alert("Permite las ventanas emergentes en tu navegador para generar el PDF.");
+        return;
+      }
+
+      const bloques = Object.keys(TITULOS_DIAS).map((d) => {
+        const raw = (notas[d] || "").trim();
+        const seguro = raw
+          ? raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/
+/g, "<br>")
+          : "<em>Sin notas guardadas para este día.</em>";
+        return `
+          <section style="margin-bottom:1.4rem; padding-bottom:1rem; border-bottom:1px solid #dec99a; page-break-inside:avoid;">
+            <h2 style="color:#460c19; font-size:1.2rem; margin-bottom:0.35rem;">${TITULOS_DIAS[d]}</h2>
+            <div style="background:#faf6ef; padding:0.75rem 1rem; border-left:3px solid #cfa23e;">${seguro}</div>
+          </section>
+        `;
+      }).join("");
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Mi Diario de Adviento · Preparando el corazón para la Navidad</title>
+          <style>
+            body { font-family: Georgia, serif; max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; color: #231317; line-height: 1.6; }
+            h1 { color: #460c19; text-align: center; margin-bottom: 0.25rem; }
+            .sub { text-align: center; color: #5d484e; margin-bottom: 2rem; font-style: italic; }
+            @media print { body { margin: 1cm; } }
+          </style>
+        </head>
+        <body>
+          <h1>Preparando el corazón para la Navidad</h1>
+          <p class="sub">Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento</p>
+          ${bloques}
+          <script>window.onload = function() { window.print(); };<\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    });
+
+    actualizarBotonCompletado();
+  </script>
+</body>
+</html>
