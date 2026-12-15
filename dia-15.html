@@ -57,6 +57,45 @@
       gap: 0.75rem;
     }
 
+    .grupo-derecha-barra {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .selector-idioma {
+      display: inline-flex;
+      background: rgba(24, 3, 8, 0.55);
+      border: 1px solid rgba(240, 213, 140, 0.45);
+      border-radius: 999px;
+      padding: 0.18rem;
+      gap: 0.2rem;
+    }
+
+    .btn-idioma {
+      background: transparent;
+      border: none;
+      color: var(--oro-suave);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-idioma:hover {
+      background: rgba(240, 213, 140, 0.16);
+    }
+
+    .btn-idioma.activo {
+      background: var(--oro);
+      color: var(--granate-oscuro);
+    }
+
     .enlace-volver {
       color: var(--oro-claro);
       text-decoration: none;
@@ -167,14 +206,14 @@
     }
 
     .marco-imagen img {
-  width: 100%;
-  max-height: 250px;
-  object-fit: cover;
-  object-position: 50% 30%; /* <-- Cambia este segundo número (0% = arriba del todo, 50% = centro) */
-  border-radius: 14px;
-  border: 1.5px solid var(--oro-claro);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
-}
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      object-position: 50% 30%;
+      border-radius: 14px;
+      border: 1.5px solid var(--oro-claro);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
 
     .marcador-imagen-vacio {
       border: 1px dashed rgba(240, 213, 140, 0.5);
@@ -374,87 +413,71 @@
 <body>
   <header class="cabecera-hero">
     <div class="barra-superior">
-      <a class="enlace-volver" href="index.html">← Volver al calendario</a>
-      <span class="etiqueta-jornada">Jornada 2 de 12 · 15 de diciembre</span>
+      <a class="enlace-volver" id="enlaceVolver" href="index.html">← Volver al calendario</a>
+      <div class="grupo-derecha-barra">
+        <span class="etiqueta-jornada" id="etiquetaJornada">Jornada 2 de 12 · 15 de diciembre</span>
+        <div class="selector-idioma" role="group" aria-label="Selector de idioma">
+          <button type="button" class="btn-idioma activo" id="btnLangEs" data-lang="es">CAS</button>
+          <button type="button" class="btn-idioma" id="btnLangCa" data-lang="ca">CAT</button>
+        </div>
+      </div>
     </div>
-    <h1>Preparando el corazón para la Navidad</h1>
-    <p class="subtitulo-hero">Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento.</p>
+    <h1 id="tituloHero">Preparando el corazón para la Navidad</h1>
+    <p class="subtitulo-hero" id="subtituloHero">Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento.</p>
   </header>
 
   <main class="contenedor">
     <article class="tarjeta-principal">
       <div class="portada-dia">
         <div class="info-dia">
-          <div class="fecha-kicker">15 de diciembre</div>
-          <h2>Nefi ve en una visión el nacimiento y el ministerio del Salvador</h2>
-          <p class="resumen-dia">Nefi ve en una visión el nacimiento y el ministerio del Salvador antes y después de la crucifixión del Señor.</p>
+          <div class="fecha-kicker" id="fechaKicker">15 de diciembre</div>
+          <h2 id="tituloDia">Nefi ve en una visión el nacimiento y el ministerio del Salvador</h2>
+          <p class="resumen-dia" id="resumenDia">Nefi ve en una visión el nacimiento y el ministerio del Salvador antes y después de la crucifixión del Señor.</p>
           <div class="fila-botones">
             <button type="button" class="btn btn-granate" id="btnCompletar">Marcar jornada como completada</button>
           </div>
         </div>
 
-        <!-- ZONA DE IMAGEN DEL DÍA 15: cuando subas tu imagen a GitHub, ajusta src="dia-15.jpg" o la ruta que uses -->
         <aside class="marco-imagen">
           <img id="imgDia" src="dia-15.jpg" alt="Ilustración para el 15 de diciembre"
                onerror="this.style.display='none'; document.getElementById('placeholderImg').style.display='block';" />
           <div class="marcador-imagen-vacio" id="placeholderImg" style="display:none;">
-            <strong>Imagen del 15 de diciembre</strong>
-            <span>Sube tu imagen a GitHub (ej. <code>dia-15.jpg</code>) y dime su nombre para enlazarla aquí.</span>
+            <strong id="placeholderTitulo">Imagen del 15 de diciembre</strong>
+            <span id="placeholderDesc">Sube tu imagen a GitHub (ej. <code>dia-15.jpg</code>) y dime su nombre para enlazarla aquí.</span>
           </div>
         </aside>
       </div>
 
       <div class="contenido-dia">
         <section class="bloque">
-          <h3>Contexto histórico y narración</h3>
-          <p>Hacia el año 600 a. C., poco después de que Lehi y su familia partieran de Jerusalén hacia el desierto, Nefi deseó comprender por sí mismo la visión del árbol de la vida que su padre había contemplado. Guiado por el Espíritu, Nefi recibió una revelación extraordinaria centrada en la <strong>condescendencia de Dios</strong>: el descenso voluntario del Hijo de Dios para nacer de una virgen en Nazaret, ministrar entre las personas, ser crucificado y derramar Su amor redentor.</p>
-          <p style="margin-top: 0.75rem;">En esta visión, Nefi no solo contempla a María llevando al Niño en sus brazos y al Cordero de Dios siendo bautizado y sanando multitudes, sino que comprende que el árbol de la vida y las aguas vivas representan el amor de Dios, sostenido por Su palabra.</p>
-        </section>
-
-        <section class="bloque">
-          <h3>Escritura del día</h3>
-          <div class="caja-escritura">
-            <div class="cabecera-escritura">
-              <span class="referencia-titulo">1 Nefi 11:9–33</span>
-              <a class="btn btn-claro" href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/11?lang=spa" target="_blank" rel="noopener">Leer en Biblioteca del Evangelio →</a>
-<a class="btn btn-granate" href="dia-15.pdf" download="dia-15.pdf">⬇ Descargar historia ilustrada del Día 15 (PDF)</a>
-            </div>
-
-            <div class="cuerpo-escritura" id="textoEscritura">
-              <p class="versiculo-item"><span class="num-versiculo">9</span> Y sucedió que después que hube visto el árbol, le dije al Espíritu: Veo que me has mostrado el árbol que es más precioso que todos.</p>
-              <p class="versiculo-item"><span class="num-versiculo">10</span> Y me preguntó: ¿Qué deseas tú?</p>
-              <p class="versiculo-item"><span class="num-versiculo">11</span> Y le dije: Deseo saber la interpretación de ello, pues le hablaba como habla el hombre; porque vi que tenía la forma de hombre. No obstante, yo sabía que era el Espíritu del Señor; y él me hablaba como un hombre habla con otro.</p>
-              <p class="versiculo-item"><span class="num-versiculo">12</span> Y aconteció que me dijo: ¡Mira! Y miré para verlo, pero no lo vi más, pues se había retirado de mi presencia.</p>
-              <p class="versiculo-item"><span class="num-versiculo">13</span> Y sucedió que miré, y vi la gran ciudad de Jerusalén, y también otras ciudades. Y vi la ciudad de Nazaret, y en ella vi a una virgen, y era sumamente hermosa y blanca.</p>
-              <p class="versiculo-item"><span class="num-versiculo">14</span> Y ocurrió que vi abrirse los cielos; y un ángel descendió y se puso delante de mí, y me dijo: Nefi, ¿qué es lo que ves?</p>
-              <p class="versiculo-item"><span class="num-versiculo">15</span> Y le contesté: Una virgen, más hermosa y pura que toda otra virgen.</p>
-              <p class="versiculo-item"><span class="num-versiculo">16</span> Y me dijo: ¿Comprendes la condescendencia de Dios?</p>
-              <p class="versiculo-item"><span class="num-versiculo">17</span> Y le respondí: Sé que ama a sus hijos; sin embargo, no sé el significado de todas las cosas.</p>
-              <p class="versiculo-item"><span class="num-versiculo">18</span> Y me dijo: He aquí, la virgen que tú ves es la madre del Hijo de Dios, según la carne.</p>
-              <p class="versiculo-item"><span class="num-versiculo">19</span> Y aconteció que vi que fue llevada en el Espíritu; y después que hubo sido llevada en el Espíritu por cierto espacio de tiempo, me habló el ángel, diciendo: ¡Mira!</p>
-              <p class="versiculo-item"><span class="num-versiculo">20</span> Y miré, y vi de nuevo a la virgen llevando a un niño en sus brazos.</p>
-              <p class="versiculo-item"><span class="num-versiculo">21</span> Y el ángel me dijo: ¡He aquí, el Cordero de Dios, sí, el Hijo del Padre Eterno! ¿Comprendes el significado del árbol que tu padre vio?</p>
-              <p class="versiculo-item"><span class="num-versiculo">22</span> Y le contesté, diciendo: Sí, es el amor de Dios que se derrama ampliamente en el corazón de los hijos de los hombres; por lo tanto, es más deseable que todas las cosas.</p>
-              <p class="versiculo-item"><span class="num-versiculo">23</span> Y él me habló, diciendo: Sí, y el de mayor gozo para el alma.</p>
-              <p class="versiculo-item"><span class="num-versiculo">24</span> Y cuando hubo pronunciado estas palabras, me dijo: ¡Mira! Y miré, y vi al Hijo de Dios que iba entre los hijos de los hombres; y vi a muchos que caían a sus pies y lo adoraban.</p>
-              <p class="versiculo-item"><span class="num-versiculo">25</span> Y aconteció que vi que la barra de hierro que mi padre había visto representaba la palabra de Dios, la cual conducía a la fuente de aguas vivas o árbol de la vida; y estas aguas son una representación del amor de Dios; y también vi que el árbol de la vida representaba el amor de Dios.</p>
-              <p class="versiculo-item"><span class="num-versiculo">26</span> Y el ángel me dijo de nuevo: ¡Mira, y ve la condescendencia de Dios!</p>
-              <p class="versiculo-item"><span class="num-versiculo">27</span> Y miré, y vi al Redentor del mundo, de quien mi padre había hablado, y vi también al profeta que habría de preparar la vía delante de él. Y el Cordero de Dios se adelantó y fue bautizado por él; y después que fue bautizado, vi abrirse los cielos, y al Espíritu Santo descender del cielo y reposar sobre él en forma de paloma.</p>
-              <p class="versiculo-item"><span class="num-versiculo">28</span> Y vi que salió, ejerciendo su ministerio entre el pueblo con poder y gran gloria; y se reunían las multitudes para escucharlo; y vi que lo echaron de entre ellos.</p>
-              <p class="versiculo-item"><span class="num-versiculo">29</span> Y vi también a doce más que lo seguían. Y aconteció que fueron llevados en el Espíritu de delante de mi faz, de modo que no los vi más.</p>
-              <p class="versiculo-item"><span class="num-versiculo">30</span> Y aconteció que me habló de nuevo el ángel, diciendo: ¡Mira! Y miré, y vi que se abrían de nuevo los cielos, y que descendían ángeles sobre los hijos de los hombres; y les ministraban.</p>
-              <p class="versiculo-item"><span class="num-versiculo">31</span> Y de nuevo me habló, diciendo: ¡Mira! Y miré, y vi al Cordero de Dios que iba entre los hijos de los hombres. Y vi a multitudes de personas que estaban enfermas y afligidas con toda clase de males, y con demonios y con espíritus impuros; y el ángel me habló y me mostró todas estas cosas. Y fueron sanadas por el poder del Cordero de Dios; y los demonios y los espíritus impuros fueron echados fuera.</p>
-              <p class="versiculo-item"><span class="num-versiculo">32</span> Y aconteció que me habló otra vez el ángel, diciendo: ¡Mira! Y miré, y vi al Cordero de Dios, y que el pueblo lo apresó; sí, vi que el Hijo del sempiterno Dios fue juzgado por el mundo; y yo vi, y doy testimonio.</p>
-              <p class="versiculo-item"><span class="num-versiculo">33</span> Y yo, Nefi, vi que fue levantado sobre la cruz y muerto por los pecados del mundo.</p>
-            </div>
+          <h3 id="tituloContexto">Contexto histórico y narración</h3>
+          <div id="cuerpoContexto">
+            <p>Hacia el año 600 a. C., poco después de que Lehi y su familia partieran de Jerusalén hacia el desierto, Nefi deseó comprender por sí mismo la visión del árbol de la vida que su padre había contemplado. Guiado por el Espíritu, Nefi recibió una revelación extraordinaria centrada en la <strong>condescendencia de Dios</strong>: el descenso voluntario del Hijo de Dios para nacer de una virgen en Nazaret, ministrar entre las personas, ser crucificado y derramar Su amor redentor.</p>
+            <p style="margin-top: 0.75rem;">En esta visión, Nefi no solo contempla a María llevando al Niño en sus brazos y al Cordero de Dios siendo bautizado y sanando multitudes, sino que comprende que el árbol de la vida y las aguas vivas representan el amor de Dios, sostenido por Su palabra.</p>
           </div>
         </section>
 
         <section class="bloque">
-          <h3>Enseñanza de líderes</h3>
+          <h3 id="tituloEscritura">Escritura del día</h3>
+          <div class="caja-escritura">
+            <div class="cabecera-escritura">
+              <span class="referencia-titulo" id="refTitulo">1 Nefi 11:9–33</span>
+              <div class="fila-botones" style="margin-top:0;">
+                <a class="btn btn-claro" id="btnBiblioteca" href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/11?lang=spa" target="_blank" rel="noopener">Leer en Biblioteca del Evangelio →</a>
+                <a class="btn btn-granate" id="btnPdfComicCas" href="dia-15.pdf" download="dia-15.pdf">⬇ Historia ilustrada (CAS · PDF)</a>
+                <a class="btn btn-granate" id="btnPdfComicCat" href="dia-15-cat.pdf" download="dia-15-cat.pdf">⬇ Història il·lustrada (CAT · PDF)</a>
+              </div>
+            </div>
+
+            <div class="cuerpo-escritura" id="textoEscritura"></div>
+          </div>
+        </section>
+
+        <section class="bloque">
+          <h3 id="tituloEnsenanza">Enseñanza de líderes</h3>
           <div class="cita-lider">
-            <blockquote>“No hay nada que experimentemos que Él no comprenda y que no tenga poder para atender y remediar. Él sabe; Él comprende; Su amor es perfecto.”</blockquote>
-            <div class="cita-fuente">
+            <blockquote id="citaTexto">“No hay nada que experimentemos que Él no comprenda y que no tenga poder para atender y remediar. Él sabe; Él comprende; Su amor es perfecto.”</blockquote>
+            <div class="cita-fuente" id="citaFuente">
               Presidente D. Todd Christofferson · “La condescendencia de Dios”, Devocional de BYU, 2 de diciembre de 2025 ·
               <a href="https://speeches.byu.edu/spa/talks/d-todd-christofferson/la-condescendencia-de-dios/" target="_blank" rel="noopener">Discurso oficial</a> ·
               <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>
@@ -463,8 +486,8 @@
         </section>
 
         <section class="bloque">
-          <h3>Mi diario de Adviento</h3>
-          <div class="aviso-privacidad">
+          <h3 id="tituloDiario">Mi diario de Adviento</h3>
+          <div class="aviso-privacidad" id="avisoPrivacidad">
             🔒 <strong>Privacidad garantizada:</strong> Tus notas se guardan exclusivamente en la memoria local de este navegador y dispositivo. Nadie más puede verlas ni acceder a ellas.
           </div>
           <textarea class="area-diario" id="notaDia" placeholder="Escribe aquí tus pensamientos, impresiones o reflexiones familiares para el 15 de diciembre..."></textarea>
@@ -476,33 +499,159 @@
       </div>
 
       <nav class="pie-navegacion" aria-label="Navegación entre jornadas">
-        <a class="btn btn-claro" href="dia-14.html">← Anterior: 14 de diciembre</a>
-        <a class="btn btn-granate" href="dia-16.html">Siguiente: 16 de diciembre →</a>
+        <a class="btn btn-claro" id="btnAnterior" href="dia-14.html">← Anterior: 14 de diciembre</a>
+        <a class="btn btn-granate" id="btnSiguiente" href="dia-16.html">Siguiente: 16 de diciembre →</a>
       </nav>
     </article>
   </main>
 
   <script>
     const DIA_ACTUAL = 15;
-    const FECHA_TEXTO = "15 de diciembre";
-    const REF_TEXTO = "1 Nefi 11:9–33";
     const CLAVE_COMPLETADOS = "adviento12_completados_v1";
     const CLAVE_NOTAS = "adviento12_notas_v1";
+    const CLAVE_IDIOMA = "adviento12_idioma_v1";
 
-    const TITULOS_DIAS = {
-      14: "14 de diciembre — Isaías 7:14–15; 9:6–7; 53",
-      15: "15 de diciembre — 1 Nefi 11:9–33",
-      16: "16 de diciembre — Mosíah 3:1–12, 20–21",
-      17: "17 de diciembre — Helamán 14",
-      18: "18 de diciembre — D. y C. 76:19–24, 40–42",
-      19: "19 de diciembre — Alma 7:7–13",
-      20: "20 de diciembre — Lucas 1",
-      21: "21 de diciembre — Lucas 2",
-      22: "22 de diciembre — Marcos 1–2:13",
-      23: "23 de diciembre — Mateo 1:18–25; 2",
-      24: "24 de diciembre — 3 Nefi 1:9–22",
-      25: "25 de diciembre — El Cristo viviente: El testimonio de los apóstoles"
+    const CONTENIDO = {
+      es: {
+        htmlLang: "es",
+        pageTitle: "15 de diciembre · Preparando el corazón para la Navidad",
+        enlaceVolver: "← Volver al calendario",
+        etiquetaJornada: "Jornada 2 de 12 · 15 de diciembre",
+        tituloHero: "Preparando el corazón para la Navidad",
+        subtituloHero: "Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento.",
+        fechaKicker: "15 de diciembre",
+        tituloDia: "Nefi ve en una visión el nacimiento y el ministerio del Salvador",
+        resumenDia: "Nefi ve en una visión el nacimiento y el ministerio del Salvador antes y después de la crucifixión del Señor.",
+        btnCompletarNo: "Marcar jornada como completada",
+        btnCompletarSi: "✓ Jornada completada",
+        imgAlt: "Ilustración para el 15 de diciembre",
+        placeholderTitulo: "Imagen del 15 de diciembre",
+        placeholderDesc: "Sube tu imagen a GitHub (ej. <code>dia-15.jpg</code>) y dime su nombre para enlazarla aquí.",
+        tituloContexto: "Contexto histórico y narración",
+        cuerpoContexto: `
+          <p>Hacia el año 600 a. C., poco después de que Lehi y su familia partieran de Jerusalén hacia el desierto, Nefi deseó comprender por sí mismo la visión del árbol de la vida que su padre había contemplado. Guiado por el Espíritu, Nefi recibió una revelación extraordinaria centrada en la <strong>condescendencia de Dios</strong>: el descenso voluntario del Hijo de Dios para nacer de una virgen en Nazaret, ministrar entre las personas, ser crucificado y derramar Su amor redentor.</p>
+          <p style="margin-top: 0.75rem;">En esta visión, Nefi no solo contempla a María llevando al Niño en sus brazos y al Cordero de Dios siendo bautizado y sanando multitudes, sino que comprende que el árbol de la vida y las aguas vivas representan el amor de Dios, sostenido por Su palabra.</p>
+        `,
+        tituloEscritura: "Escritura del día",
+        refTitulo: "1 Nefi 11:9–33",
+        btnBibliotecaTexto: "Leer en Biblioteca del Evangelio →",
+        btnBibliotecaHref: "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/11?lang=spa",
+        btnPdfCasTexto: "⬇ Historia ilustrada (CAS · PDF)",
+        btnPdfCatTexto: "⬇ Història il·lustrada (CAT · PDF)",
+        versiculos: [
+          [9, "Y sucedió que después que hube visto el árbol, le dije al Espíritu: Veo que me has mostrado el árbol que es más precioso que todos."],
+          [10, "Y me preguntó: ¿Qué deseas tú?"],
+          [11, "Y le dije: Deseo saber la interpretación de ello, pues le hablaba como habla el hombre; porque vi que tenía la forma de hombre. No obstante, yo sabía que era el Espíritu del Señor; y él me hablaba como un hombre habla con otro."],
+          [12, "Y aconteció que me dijo: ¡Mira! Y miré para verlo, pero no lo vi más, pues se había retirado de mi presencia."],
+          [13, "Y sucedió que miré, y vi la gran ciudad de Jerusalén, y también otras ciudades. Y vi la ciudad de Nazaret, y en ella vi a una virgen, y era sumamente hermosa y blanca."],
+          [14, "Y ocurrió que vi abrirse los cielos; y un ángel descendió y se puso delante de mí, y me dijo: Nefi, ¿qué es lo que ves?"],
+          [15, "Y le contesté: Una virgen, más hermosa y pura que toda otra virgen."],
+          [16, "Y me dijo: ¿Comprendes la condescendencia de Dios?"],
+          [17, "Y le respondí: Sé que ama a sus hijos; sin embargo, no sé el significado de todas las cosas."],
+          [18, "Y me dijo: He aquí, la virgen que tú ves es la madre del Hijo de Dios, según la carne."],
+          [19, "Y aconteció que vi que fue llevada en el Espíritu; y después que hubo sido llevada en el Espíritu por cierto espacio de tiempo, me habló el ángel, diciendo: ¡Mira!"],
+          [20, "Y miré, y vi de nuevo a la virgen llevando a un niño en sus brazos."],
+          [21, "Y el ángel me dijo: ¡He aquí, el Cordero de Dios, sí, el Hijo del Padre Eterno! ¿Comprendes el significado del árbol que tu padre vio?"],
+          [22, "Y le contesté, diciendo: Sí, es el amor de Dios que se derrama ampliamente en el corazón de los hijos de los hombres; por lo tanto, es más deseable que todas las cosas."],
+          [23, "Y él me habló, diciendo: Sí, y el de mayor gozo para el alma."],
+          [24, "Y cuando hubo pronunciado estas palabras, me dijo: ¡Mira! Y miré, y vi al Hijo de Dios que iba entre los hijos de los hombres; y vi a muchos que caían a sus pies y lo adoraban."],
+          [25, "Y aconteció que vi que la barra de hierro que mi padre había visto representaba la palabra de Dios, la cual conducía a la fuente de aguas vivas o árbol de la vida; y estas aguas son una representación del amor de Dios; y también vi que el árbol de la vida representaba el amor de Dios."],
+          [26, "Y el ángel me dijo de nuevo: ¡Mira, y ve la condescendencia de Dios!"],
+          [27, "Y miré, y vi al Redentor del mundo, de quien mi padre había hablado, y vi también al profeta que habría de preparar la vía delante de él. Y el Cordero de Dios se adelantó y fue bautizado por él; y después que fue bautizado, vi abrirse los cielos, y al Espíritu Santo descender del cielo y reposar sobre él en forma de paloma."],
+          [28, "Y vi que salió, ejerciendo su ministerio entre el pueblo con poder y gran gloria; y se reunían las multitudes para escucharlo; y vi que lo echaron de entre ellos."],
+          [29, "Y vi también a doce más que lo seguían. Y aconteció que fueron llevados en el Espíritu de delante de mi faz, de modo que no los vi más."],
+          [30, "Y aconteció que me habló de nuevo el ángel, diciendo: ¡Mira! Y miré, y vi que se abrían de nuevo los cielos, y que descendían ángeles sobre los hijos de los hombres; y les ministraban."],
+          [31, "Y de nuevo me habló, diciendo: ¡Mira! Y miré, y vi al Cordero de Dios que iba entre los hijos de los hombres. Y vi a multitudes de personas que estaban enfermas y afligidas con toda clase de males, y con demonios y con espíritus impuros; y el ángel me habló y me mostró todas estas cosas. Y fueron sanadas por el poder del Cordero de Dios; y los demonios y los espíritus impuros fueron echados fuera."],
+          [32, "Y aconteció que me habló otra vez el ángel, diciendo: ¡Mira! Y miré, y vi al Cordero de Dios, y que el pueblo lo apresó; sí, vi que el Hijo del sempiterno Dios fue juzgado por el mundo; y yo vi, y doy testimonio."],
+          [33, "Y yo, Nefi, vi que fue levantado sobre la cruz y muerto por los pecados del mundo."]
+        ],
+        tituloEnsenanza: "Enseñanza de líderes",
+        citaTexto: "“No hay nada que experimentemos que Él no comprenda y que no tenga poder para atender y remediar. Él sabe; Él comprende; Su amor es perfecto.”",
+        citaFuente: `Presidente D. Todd Christofferson · “La condescendencia de Dios”, Devocional de BYU, 2 de diciembre de 2025 · <a href="https://speeches.byu.edu/spa/talks/d-todd-christofferson/la-condescendencia-de-dios/" target="_blank" rel="noopener">Discurso oficial</a> · <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>`,
+        tituloDiario: "Mi diario de Adviento",
+        avisoPrivacidad: "🔒 <strong>Privacidad garantizada:</strong> Tus notas se guardan exclusivamente en la memoria local de este navegador y dispositivo. Nadie más puede verlas ni acceder a ellas.",
+        placeholderNota: "Escribe aquí tus pensamientos, impresiones o reflexiones familiares para el 15 de diciembre...",
+        btnDescargarDia: "⬇ Descargar nota de este día",
+        guardadoAuto: "✓ Guardado automáticamente en tu navegador.",
+        sinAnotaciones: "(Sin anotaciones registradas para este día)",
+        archivoTitulo: "Preparando el corazón para la Navidad",
+        archivoSub: "15 de diciembre (1 Nefi 11:9–33)",
+        archivoNombre: "diario-adviento-15-diciembre.txt",
+        btnAnterior: "← Anterior: 14 de diciembre",
+        btnSiguiente: "Siguiente: 16 de diciembre →"
+      },
+      ca: {
+        htmlLang: "ca",
+        pageTitle: "15 de desembre · Preparant el cor per al Nadal",
+        enlaceVolver: "← Tornar al calendari",
+        etiquetaJornada: "Jornada 2 de 12 · 15 de desembre",
+        tituloHero: "Preparant el cor per al Nadal",
+        subtituloHero: "Dotze jornades de lectura i estudi centrats en el Salvador i el Seu naixement.",
+        fechaKicker: "15 de desembre",
+        tituloDia: "Nefi veu en una visió el naixement i el ministeri del Salvador",
+        resumenDia: "Nefi veu en una visió el naixement i el ministeri del Salvador abans i després de la crucifixió del Senyor.",
+        btnCompletarNo: "Marcar jornada com a completada",
+        btnCompletarSi: "✓ Jornada completada",
+        imgAlt: "Il·lustració per al 15 de desembre",
+        placeholderTitulo: "Imatge del 15 de desembre",
+        placeholderDesc: "Puja la teva imatge a GitHub (ex. <code>dia-15.jpg</code>) per enllaçar-la aquí.",
+        tituloContexto: "Context històric i narració",
+        cuerpoContexto: `
+          <p>Cap a l’any 600 aC, poc després que Lehi i la seva família sortissin de Jerusalem cap al desert, Nefi va desitjar comprendre per si mateix la visió de l’arbre de la vida que el seu pare havia contemplat. Guiat per l’Esperit, Nefi va rebre una revelació extraordinària centrada en la <strong>condescendència de Déu</strong>: el descens voluntari del Fill de Déu per néixer d’una verge a Natzaret, ministrar entre les persones, ser crucificat i vessar el Seu amor redemptor.</p>
+          <p style="margin-top: 0.75rem;">En aquesta visió, Nefi no només contempla Maria portant el Nen als seus braços i l’Anyell de Déu sent batejat i sanant multituds, sinó que comprèn que l’arbre de la vida i les aigües vives representen l’amor de Déu, sostingut per la Seva paraula.</p>
+        `,
+        tituloEscritura: "Escriptura del dia",
+        refTitulo: "1 Nefi 11:9–33",
+        btnBibliotecaTexto: "Llegir a la Biblioteca de l’Evangeli →",
+        btnBibliotecaHref: "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/11?lang=cat",
+        btnPdfCasTexto: "⬇ Historia ilustrada (CAS · PDF)",
+        btnPdfCatTexto: "⬇ Història il·lustrada (CAT · PDF)",
+        versiculos: [
+          [9, "I s’esdevingué que després d’haver vist l’arbre, vaig dir a l’Esperit: Veig que m’has mostrat l’arbre que és més preciós que tots."],
+          [10, "I em va preguntar: Què desitges tu?"],
+          [11, "I li vaig dir: Desitjo saber-ne la interpretació, perquè li parlava com parla l’home; ja que vaig veure que tenia la forma d’home. No obstant això, jo sabia que era l’Esperit del Senyor; i em parlava com un home parla amb un altre."],
+          [12, "I s’esdevingué que em digué: Mira! I vaig mirar per veure’l, però ja no el vaig veure més, perquè s’havia retirat de la meva presència."],
+          [13, "I s’esdevingué que vaig mirar, i vaig veure la gran ciutat de Jerusalem, i també altres ciutats. I vaig veure la ciutat de Natzaret, i en ella vaig veure una verge, i era summament bella i blanca."],
+          [14, "I va ocórrer que vaig veure obrir-se els cels; i un àngel va descendir i es va posar davant meu, i em digué: Nefi, què és el que veus?"],
+          [15, "I li vaig contestar: Una verge, més bella i pura que tota altra verge."],
+          [16, "I em digué: Comprens la condescendència de Déu?"],
+          [17, "I li vaig respondre: Sé que estima els seus fills; tanmateix, no sé el significat de totes les coses."],
+          [18, "I em digué: Heus aquí, la verge que tu veus és la mare del Fill de Déu, segons la carn."],
+          [19, "I s’esdevingué que vaig veure que va ser portada en l’Esperit; i després que hagué estat portada en l’Esperit durant un cert espai de temps, em parlà l’àngel, tot dient: Mira!"],
+          [20, "I vaig mirar, i vaig veure de nou la verge portant un nen als seus braços."],
+          [21, "I l’àngel em digué: Heus aquí, l’Anyell de Déu, sí, el Fill del Pare Etern! Comprens el significat de l’arbre que el teu pare va veure?"],
+          [22, "I li vaig contestar, tot dient: Sí, és l’amor de Déu que es vessa àmpliament en el cor dels fills dels homes; per tant, és més desitjable que totes les coses."],
+          [23, "I ell em parlà, tot dient: Sí, i el de goig més gran per a l’ànima."],
+          [24, "I quan hagué pronunciat aquestes paraules, em digué: Mira! I vaig mirar, i vaig veure el Fill de Déu que anava entre els fills dels homes; i en vaig veure molts que queien als seus peus i l’adoraven."],
+          [25, "I s’esdevingué que vaig veure que la barra de ferro que el meu pare havia vist representava la paraula de Déu, la qual conduïa a la font d’aigües vives o arbre de la vida; i aquestes aigües són una representació de l’amor de Déu; i també vaig veure que l’arbre de la vida representava l’amor de Déu."],
+          [26, "I l’àngel em tornà a dir: Mira, i veu la condescendència de Déu!"],
+          [27, "I vaig mirar, i vaig veure el Redemptor del món, de qui el meu pare havia parlat, i vaig veure també el profeta que havia de preparar el camí davant d’ell. I l’Anyell de Déu es va avançar i va ser batejat per ell; i després que va ser batejat, vaig veure obrir-se els cels, i l’Esperit Sant descendir del cel i reposar sobre ell en forma de colom."],
+          [28, "I vaig veure que va sortir, exercint el seu ministeri entre el poble amb poder i gran glòria; i es reunien les multituds per escoltar-lo; i vaig veure que el van fer fora d’entre ells."],
+          [29, "I vaig veure també dotze més que el seguien. I s’esdevingué que van ser portats en l’Esperit de davant de la meva faç, de manera que ja no els vaig veure més."],
+          [30, "I s’esdevingué que em parlà de nou l’àngel, tot dient: Mira! I vaig mirar, i vaig veure que s’obrien de nou els cels, i que descendien àngels sobre els fills dels homes; i els ministraven."],
+          [31, "I de nou em parlà, tot dient: Mira! I vaig mirar, i vaig veure l’Anyell de Déu que anava entre els fills dels homes. I vaig veure multituds de persones que estaven malaltes i afligides amb tota classe de mals, i amb dimonis i amb esperits impurs; i l’àngel em parlà i em mostrà totes aquestes coses. I van ser sanades pel poder de l’Anyell de Déu; i els dimonis i els esperits impurs van ser fets fora."],
+          [32, "I s’esdevingué que em parlà una altra vegada l’àngel, tot dient: Mira! I vaig mirar, i vaig veure l’Anyell de Déu, i que el poble el va prendre pres; sí, vaig veure que el Fill del sempitern Déu va ser jutjat pel món; i jo ho vaig veure, i en dono testimoni."],
+          [33, "I jo, Nefi, vaig veure que va ser aixecat sobre la creu i mort pels pecats del món."]
+        ],
+        tituloEnsenanza: "Ensenyament de líders",
+        citaTexto: "«No hi ha res que experimentem que Ell no comprengui i que no tingui poder per atendre i remeiar. Ell sap; Ell comprèn; el Seu amor és perfecte.»",
+        citaFuente: `President D. Todd Christofferson · «La condescendencia de Dios», Devocional de BYU, 2 de desembre de 2025 · <a href="https://speeches.byu.edu/spa/talks/d-todd-christofferson/la-condescendencia-de-dios/" target="_blank" rel="noopener">Discurs oficial</a> · <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>`,
+        tituloDiario: "El meu diari d’Advent",
+        avisoPrivacidad: "🔒 <strong>Privacitat garantida:</strong> Les teves notes es desen exclusivament a la memòria local d’aquest navegador i dispositiu. Ningú més no les pot veure ni accedir-hi.",
+        placeholderNota: "Escriu aquí els teus pensaments, impressions o reflexions familiars per al 15 de desembre...",
+        btnDescargarDia: "⬇ Descarregar nota d’aquest dia",
+        guardadoAuto: "✓ Desat automàticament al teu navegador.",
+        sinAnotaciones: "(Sense anotacions registrades per a aquest dia)",
+        archivoTitulo: "Preparant el cor per al Nadal",
+        archivoSub: "15 de desembre (1 Nefi 11:9–33)",
+        archivoNombre: "diari-advent-15-desembre.txt",
+        btnAnterior: "← Anterior: 14 de desembre",
+        btnSiguiente: "Següent: 16 de desembre →"
+      }
     };
+
+    let idiomaActual = localStorage.getItem(CLAVE_IDIOMA) || "es";
+    if (!CONTENIDO[idiomaActual]) idiomaActual = "es";
 
     function obtenerCompletados() {
       return new Set(JSON.parse(localStorage.getItem(CLAVE_COMPLETADOS) || "[]"));
@@ -514,10 +663,64 @@
 
     const btnCompletar = document.getElementById("btnCompletar");
     function actualizarBotonCompletado() {
+      const t = CONTENIDO[idiomaActual];
       const hecho = obtenerCompletados().has(DIA_ACTUAL);
-      btnCompletar.textContent = hecho ? "✓ Jornada completada" : "Marcar jornada como completada";
+      btnCompletar.textContent = hecho ? t.btnCompletarSi : t.btnCompletarNo;
       btnCompletar.classList.toggle("btn-completado", hecho);
     }
+
+    function aplicarIdioma(lang) {
+      idiomaActual = lang;
+      localStorage.setItem(CLAVE_IDIOMA, lang);
+      const t = CONTENIDO[lang];
+
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      document.getElementById("enlaceVolver").textContent = t.enlaceVolver;
+      document.getElementById("etiquetaJornada").textContent = t.etiquetaJornada;
+      document.getElementById("tituloHero").textContent = t.tituloHero;
+      document.getElementById("subtituloHero").textContent = t.subtituloHero;
+      document.getElementById("fechaKicker").textContent = t.fechaKicker;
+      document.getElementById("tituloDia").textContent = t.tituloDia;
+      document.getElementById("resumenDia").textContent = t.resumenDia;
+      document.getElementById("imgDia").alt = t.imgAlt;
+      document.getElementById("placeholderTitulo").textContent = t.placeholderTitulo;
+      document.getElementById("placeholderDesc").innerHTML = t.placeholderDesc;
+      document.getElementById("tituloContexto").textContent = t.tituloContexto;
+      document.getElementById("cuerpoContexto").innerHTML = t.cuerpoContexto;
+      document.getElementById("tituloEscritura").textContent = t.tituloEscritura;
+      document.getElementById("refTitulo").textContent = t.refTitulo;
+
+      const btnBib = document.getElementById("btnBiblioteca");
+      btnBib.textContent = t.btnBibliotecaTexto;
+      btnBib.href = t.btnBibliotecaHref;
+
+      document.getElementById("btnPdfComicCas").textContent = t.btnPdfCasTexto;
+      document.getElementById("btnPdfComicCat").textContent = t.btnPdfCatTexto;
+
+      const contVersiculos = document.getElementById("textoEscritura");
+      contVersiculos.innerHTML = t.versiculos
+        .map(([num, txt]) => `<p class="versiculo-item"><span class="num-versiculo">${num}</span> ${txt}</p>`)
+        .join("");
+
+      document.getElementById("tituloEnsenanza").textContent = t.tituloEnsenanza;
+      document.getElementById("citaTexto").textContent = t.citaTexto;
+      document.getElementById("citaFuente").innerHTML = t.citaFuente;
+      document.getElementById("tituloDiario").textContent = t.tituloDiario;
+      document.getElementById("avisoPrivacidad").innerHTML = t.avisoPrivacidad;
+      document.getElementById("notaDia").placeholder = t.placeholderNota;
+      document.getElementById("btnDescargarDia").textContent = t.btnDescargarDia;
+      document.getElementById("btnAnterior").textContent = t.btnAnterior;
+      document.getElementById("btnSiguiente").textContent = t.btnSiguiente;
+
+      document.getElementById("btnLangEs").classList.toggle("activo", lang === "es");
+      document.getElementById("btnLangCa").classList.toggle("activo", lang === "ca");
+
+      actualizarBotonCompletado();
+    }
+
+    document.getElementById("btnLangEs").addEventListener("click", () => aplicarIdioma("es"));
+    document.getElementById("btnLangCa").addEventListener("click", () => aplicarIdioma("ca"));
 
     btnCompletar.addEventListener("click", () => {
       const set = obtenerCompletados();
@@ -535,67 +738,23 @@
       const notas = obtenerNotas();
       notas[DIA_ACTUAL] = areaNota.value;
       localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas));
-      estadoGuardado.textContent = "✓ Guardado automáticamente en tu navegador.";
+      estadoGuardado.textContent = CONTENIDO[idiomaActual].guardadoAuto;
     });
 
     document.getElementById("btnDescargarDia").addEventListener("click", () => {
-      const texto = areaNota.value.trim() || "(Sin anotaciones registradas para este día)";
-      const contenido = `Preparando el corazón para la Navidad\n${FECHA_TEXTO} (${REF_TEXTO})\n\n${texto}`;
+      const t = CONTENIDO[idiomaActual];
+      const texto = areaNota.value.trim() || t.sinAnotaciones;
+      const contenido = `${t.archivoTitulo}\n${t.archivoSub}\n\n${texto}`;
       const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `diario-adviento-${DIA_ACTUAL}-diciembre.txt`;
+      a.download = t.archivoNombre;
       a.click();
       URL.revokeObjectURL(url);
     });
 
-    document.getElementById("btnExportarTodo").addEventListener("click", () => {
-      const notas = obtenerNotas();
-      const win = window.open("", "_blank", "width=820,height=900");
-      if (!win) {
-        alert("Permite las ventanas emergentes en tu navegador para generar el PDF.");
-        return;
-      }
-
-      const bloques = Object.keys(TITULOS_DIAS).map((d) => {
-        const raw = (notas[d] || "").trim();
-        const seguro = raw
-          ? raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")
-          : "<em>Sin notas guardadas para este día.</em>";
-        return `
-          <section style="margin-bottom:1.4rem; padding-bottom:1rem; border-bottom:1px solid #dec99a; page-break-inside:avoid;">
-            <h2 style="color:#460c19; font-size:1.2rem; margin-bottom:0.35rem;">${TITULOS_DIAS[d]}</h2>
-            <div style="background:#faf6ef; padding:0.75rem 1rem; border-left:3px solid #cfa23e;">${seguro}</div>
-          </section>
-        `;
-      }).join("");
-
-      win.document.write(`
-        <!DOCTYPE html>
-        <html lang="es">
-        <head>
-          <meta charset="UTF-8" />
-          <title>Mi Diario de Adviento · Preparando el corazón para la Navidad</title>
-          <style>
-            body { font-family: Georgia, serif; max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; color: #231317; line-height: 1.6; }
-            h1 { color: #460c19; text-align: center; margin-bottom: 0.25rem; }
-            .sub { text-align: center; color: #5d484e; margin-bottom: 2rem; font-style: italic; }
-            @media print { body { margin: 1cm; } }
-          </style>
-        </head>
-        <body>
-          <h1>Preparando el corazón para la Navidad</h1>
-          <p class="sub">Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento</p>
-          ${bloques}
-          <script>window.onload = function() { window.print(); };<\/script>
-        </body>
-        </html>
-      `);
-      win.document.close();
-    });
-
-    actualizarBotonCompletado();
+    aplicarIdioma(idiomaActual);
   </script>
 </body>
 </html>
