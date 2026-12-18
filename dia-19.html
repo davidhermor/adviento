@@ -303,25 +303,6 @@
       vertical-align: middle;
     }
 
-    .marco-video {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--borde);
-      background: var(--granate-oscuro);
-      box-shadow: 0 10px 24px rgba(24, 3, 8, 0.14);
-    }
-
-    .marco-video iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
     .cita-lider {
       background: rgba(70, 12, 25, 0.04);
       border-left: 4px solid var(--granate);
@@ -435,8 +416,8 @@
       <div class="grupo-derecha-barra">
         <span class="etiqueta-jornada" id="etiquetaJornada">Jornada 6 de 12 · 19 de diciembre</span>
         <div class="selector-idioma" role="group" aria-label="Selector de idioma">
-          <button type="button" class="btn-idioma activo" id="btnLangEs" data-lang="es">CAS</button>
-          <button type="button" class="btn-idioma" id="btnLangCa" data-lang="ca">CAT</button>
+          <button type="button" class="btn-idioma activo" id="btnLangEs" data-lang="es" aria-pressed="true">CAS</button>
+          <button type="button" class="btn-idioma" id="btnLangCa" data-lang="ca" aria-pressed="false">CAT</button>
         </div>
       </div>
     </div>
@@ -503,7 +484,7 @@
           </div>
         </section>
 
-         <section class="bloque">
+        <section class="bloque">
           <h3 id="tituloDiario">Mi diario de Adviento</h3>
           <div class="aviso-privacidad" id="avisoPrivacidad">
             🔒 <strong>Privacidad garantizada:</strong> Tus notas se guardan exclusivamente en la memoria local de este navegador y dispositivo. Nadie más puede verlas ni acceder a ellas.
@@ -573,7 +554,6 @@
           [16, "Y vinieron deprisa y hallaron a María, y a José, y al niño acostado en el pesebre."],
           [19, "Pero María guardaba todas estas cosas, meditándolas en su corazón."]
         ],
-        tituloVideo: "Vídeo recomendado",
         tituloEnsenanza: "Enseñanza de líderes",
         citaTexto: "“El nacimiento del Salvador trajo una luz que disipa el temor y ofrece paz duradera a todos los que acuden a Él.”",
         citaFuente: `Presidente Henry B. Eyring · “Probados y fortalecidos en Cristo”, Conferencia General de octubre de 2025 · <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/10/47eyring?lang=spa" target="_blank" rel="noopener">Discurso oficial</a> · <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>`,
@@ -632,7 +612,6 @@
           [16, "I van venir de pressa i van trobar Maria, i Josep, i l’infant posat en la menjadora."],
           [19, "Però Maria guardava totes aquestes coses, meditant-les en el seu cor."]
         ],
-        tituloVideo: "Vídeo recomanat",
         tituloEnsenanza: "Ensenyament de líders",
         citaTexto: "«El naixement del Salvador va portar una llum que dissipa el temor i ofereix pau duradora a tots aquells que acudeixen a Ell.»",
         citaFuente: `President Henry B. Eyring · «Probados y fortalecidos en Cristo», Conferència General d’octubre de 2025 · <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/10/47eyring?lang=spa" target="_blank" rel="noopener">Discurs oficial</a> · <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>`,
@@ -650,6 +629,16 @@
       }
     };
 
+    const guardarTexto = (id, valor) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = valor;
+    };
+
+    const guardarHtml = (id, valor) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = valor;
+    };
+
     let idiomaActual = localStorage.getItem(CLAVE_IDIOMA) || "es";
     if (!CONTENIDO[idiomaActual]) idiomaActual = "es";
 
@@ -663,6 +652,7 @@
 
     const btnCompletar = document.getElementById("btnCompletar");
     function actualizarBotonCompletado() {
+      if (!btnCompletar) return;
       const t = CONTENIDO[idiomaActual];
       const hecho = obtenerCompletados().has(DIA_ACTUAL);
       btnCompletar.textContent = hecho ? t.btnCompletarSi : t.btnCompletarNo;
@@ -670,60 +660,78 @@
     }
 
     function aplicarIdioma(lang) {
-      idiomaActual = lang;
-      localStorage.setItem(CLAVE_IDIOMA, lang);
-      const t = CONTENIDO[lang];
+      idiomaActual = CONTENIDO[lang] ? lang : "es";
+      localStorage.setItem(CLAVE_IDIOMA, idiomaActual);
+      const t = CONTENIDO[idiomaActual];
 
       document.documentElement.lang = t.htmlLang;
       document.title = t.pageTitle;
-      document.getElementById("enlaceVolver").textContent = t.enlaceVolver;
-      document.getElementById("etiquetaJornada").textContent = t.etiquetaJornada;
-      document.getElementById("tituloHero").textContent = t.tituloHero;
-      document.getElementById("subtituloHero").textContent = t.subtituloHero;
-      document.getElementById("fechaKicker").textContent = t.fechaKicker;
-      document.getElementById("tituloDia").textContent = t.tituloDia;
-      document.getElementById("resumenDia").textContent = t.resumenDia;
-      document.getElementById("imgDia").alt = t.imgAlt;
-      document.getElementById("placeholderTitulo").textContent = t.placeholderTitulo;
-      document.getElementById("placeholderDesc").innerHTML = t.placeholderDesc;
-      document.getElementById("tituloContexto").textContent = t.tituloContexto;
-      document.getElementById("cuerpoContexto").innerHTML = t.cuerpoContexto;
-      document.getElementById("tituloEscritura").textContent = t.tituloEscritura;
-      document.getElementById("refTitulo").textContent = t.refTitulo;
+      guardarTexto("enlaceVolver", t.enlaceVolver);
+      guardarTexto("etiquetaJornada", t.etiquetaJornada);
+      guardarTexto("tituloHero", t.tituloHero);
+      guardarTexto("subtituloHero", t.subtituloHero);
+      guardarTexto("fechaKicker", t.fechaKicker);
+      guardarTexto("tituloDia", t.tituloDia);
+      guardarTexto("resumenDia", t.resumenDia);
+
+      const imgDia = document.getElementById("imgDia");
+      if (imgDia) imgDia.alt = t.imgAlt;
+
+      guardarTexto("placeholderTitulo", t.placeholderTitulo);
+      guardarHtml("placeholderDesc", t.placeholderDesc);
+      guardarTexto("tituloContexto", t.tituloContexto);
+      guardarHtml("cuerpoContexto", t.cuerpoContexto);
+      guardarTexto("tituloEscritura", t.tituloEscritura);
+      guardarTexto("refTitulo", t.refTitulo);
 
       const btnBib = document.getElementById("btnBiblioteca");
-      btnBib.textContent = t.btnBibliotecaTexto;
-      btnBib.href = t.btnBibliotecaHref;
+      if (btnBib) {
+        btnBib.textContent = t.btnBibliotecaTexto;
+        btnBib.href = t.btnBibliotecaHref;
+      }
 
-      document.getElementById("btnPdfComicCas").textContent = t.btnPdfCasTexto;
-      document.getElementById("btnPdfComicCat").textContent = t.btnPdfCatTexto;
+      guardarTexto("btnPdfComicCas", t.btnPdfCasTexto);
+      guardarTexto("btnPdfComicCat", t.btnPdfCatTexto);
 
       const contVersiculos = document.getElementById("textoEscritura");
-      contVersiculos.innerHTML = t.versiculos
-        .map(([num, txt]) => `<p class="versiculo-item"><span class="num-versiculo">${num}</span> ${txt}</p>`)
-        .join("");
+      if (contVersiculos) {
+        contVersiculos.innerHTML = t.versiculos
+          .map(([num, txt]) => `<p class="versiculo-item"><span class="num-versiculo">${num}</span> ${txt}</p>`)
+          .join("");
+      }
 
-      document.getElementById("tituloVideo").textContent = t.tituloVideo;
-      document.getElementById("tituloEnsenanza").textContent = t.tituloEnsenanza;
-      document.getElementById("citaTexto").textContent = t.citaTexto;
-      document.getElementById("citaFuente").innerHTML = t.citaFuente;
-      document.getElementById("tituloDiario").textContent = t.tituloDiario;
-      document.getElementById("avisoPrivacidad").innerHTML = t.avisoPrivacidad;
-      document.getElementById("notaDia").placeholder = t.placeholderNota;
-      document.getElementById("btnDescargarDia").textContent = t.btnDescargarDia;
-      document.getElementById("btnAnterior").textContent = t.btnAnterior;
-      document.getElementById("btnSiguiente").textContent = t.btnSiguiente;
+      guardarTexto("tituloEnsenanza", t.tituloEnsenanza);
+      guardarTexto("citaTexto", t.citaTexto);
+      guardarHtml("citaFuente", t.citaFuente);
+      guardarTexto("tituloDiario", t.tituloDiario);
+      guardarHtml("avisoPrivacidad", t.avisoPrivacidad);
 
-      document.getElementById("btnLangEs").classList.toggle("activo", lang === "es");
-      document.getElementById("btnLangCa").classList.toggle("activo", lang === "ca");
+      const notaDia = document.getElementById("notaDia");
+      if (notaDia) notaDia.placeholder = t.placeholderNota;
+
+      guardarTexto("btnDescargarDia", t.btnDescargarDia);
+      guardarTexto("btnAnterior", t.btnAnterior);
+      guardarTexto("btnSiguiente", t.btnSiguiente);
+
+      const btnEs = document.getElementById("btnLangEs");
+      const btnCa = document.getElementById("btnLangCa");
+      const esActivo = idiomaActual === "es";
+      if (btnEs) {
+        btnEs.classList.toggle("activo", esActivo);
+        btnEs.setAttribute("aria-pressed", String(esActivo));
+      }
+      if (btnCa) {
+        btnCa.classList.toggle("activo", !esActivo);
+        btnCa.setAttribute("aria-pressed", String(!esActivo));
+      }
 
       actualizarBotonCompletado();
     }
 
-    document.getElementById("btnLangEs").addEventListener("click", () => aplicarIdioma("es"));
-    document.getElementById("btnLangCa").addEventListener("click", () => aplicarIdioma("ca"));
+    document.getElementById("btnLangEs")?.addEventListener("click", () => aplicarIdioma("es"));
+    document.getElementById("btnLangCa")?.addEventListener("click", () => aplicarIdioma("ca"));
 
-    btnCompletar.addEventListener("click", () => {
+    btnCompletar?.addEventListener("click", () => {
       const set = obtenerCompletados();
       if (set.has(DIA_ACTUAL)) set.delete(DIA_ACTUAL);
       else set.add(DIA_ACTUAL);
@@ -733,18 +741,19 @@
 
     const areaNota = document.getElementById("notaDia");
     const estadoGuardado = document.getElementById("estadoGuardado");
-    areaNota.value = obtenerNotas()[DIA_ACTUAL] || "";
+    if (areaNota) {
+      areaNota.value = obtenerNotas()[DIA_ACTUAL] || "";
+      areaNota.addEventListener("input", () => {
+        const notas = obtenerNotas();
+        notas[DIA_ACTUAL] = areaNota.value;
+        localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas));
+        if (estadoGuardado) estadoGuardado.textContent = CONTENIDO[idiomaActual].guardadoAuto;
+      });
+    }
 
-    areaNota.addEventListener("input", () => {
-      const notas = obtenerNotas();
-      notas[DIA_ACTUAL] = areaNota.value;
-      localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas));
-      estadoGuardado.textContent = CONTENIDO[idiomaActual].guardadoAuto;
-    });
-
-    document.getElementById("btnDescargarDia").addEventListener("click", () => {
+    document.getElementById("btnDescargarDia")?.addEventListener("click", () => {
       const t = CONTENIDO[idiomaActual];
-      const texto = areaNota.value.trim() || t.sinAnotaciones;
+      const texto = (areaNota?.value || "").trim() || t.sinAnotaciones;
       const contenido = `${t.archivoTitulo}\n${t.archivoSub}\n\n${texto}`;
       const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
