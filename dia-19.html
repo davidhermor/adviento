@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19 de diciembre · Preparando el corazón para la Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --granate-oscuro: #180308;
+      --granate: #460c19;
+      --granate-medio: #631325;
+      --oro: #cfa23e;
+      --oro-claro: #f0d58c;
+      --oro-suave: #fbf0cf;
+      --marfil: #faf6ef;
+      --tarjeta: #fffdf9;
+      --texto: #231317;
+      --texto-tenue: #5d484e;
+      --borde: rgba(207, 162, 62, 0.4);
+      --sombra: 0 20px 44px rgba(24, 3, 8, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--marfil);
+      color: var(--texto);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    .cabecera-hero {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(240, 213, 140, 0.16), transparent 58%),
+        linear-gradient(170deg, var(--granate-oscuro) 0%, var(--granate) 52%, #2b0710 100%);
+      color: #fffdf9;
+      padding: 2.2rem 1.25rem 4rem;
+      text-align: center;
+      border-bottom: 2px solid var(--oro);
+    }
+
+    .barra-superior {
+      max-width: 980px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .grupo-derecha-barra {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .selector-idioma {
+      display: inline-flex;
+      background: rgba(24, 3, 8, 0.55);
+      border: 1px solid rgba(240, 213, 140, 0.45);
+      border-radius: 999px;
+      padding: 0.18rem;
+      gap: 0.2rem;
+    }
+
+    .btn-idioma {
+      background: transparent;
+      border: none;
+      color: var(--oro-suave);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-idioma:hover {
+      background: rgba(240, 213, 140, 0.16);
+    }
+
+    .btn-idioma.activo {
+      background: var(--oro);
+      color: var(--granate-oscuro);
+    }
+
+    .enlace-volver {
+      color: var(--oro-claro);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(240, 213, 140, 0.4);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .enlace-volver:hover {
+      background: rgba(240, 213, 140, 0.16);
+    }
+
+    .etiqueta-jornada {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oro-suave);
+    }
+
+    .cabecera-hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitulo-hero {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--oro-suave);
+      font-size: 0.98rem;
+    }
+
+    .contenedor {
+      max-width: 980px;
+      margin: -2.4rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .tarjeta-principal {
+      background: var(--tarjeta);
+      border: 1.5px solid var(--borde);
+      border-radius: 22px;
+      box-shadow: var(--sombra);
+      overflow: hidden;
+    }
+
+    .portada-dia {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    @media (max-width: 780px) {
+      .portada-dia { grid-template-columns: 1fr; }
+    }
+
+    .info-dia {
+      padding: 2.1rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .fecha-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--oro);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-dia h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      color: var(--granate);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .resumen-dia {
+      color: var(--texto-tenue);
+      font-size: 0.98rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .marco-imagen {
+      background: linear-gradient(160deg, var(--granate-oscuro), var(--granate));
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-left: 1px solid var(--borde);
+      color: var(--oro-suave);
+      min-height: 240px;
+    }
+
+    @media (max-width: 780px) {
+      .marco-imagen {
+        border-left: none;
+        border-top: 1px solid var(--borde);
+      }
+    }
+
+    .marco-imagen img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid var(--oro-claro);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .marcador-imagen-vacio {
+      border: 1px dashed rgba(240, 213, 140, 0.5);
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem;
+      width: 100%;
+    }
+
+    .marcador-imagen-vacio strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--oro-claro);
+      margin-bottom: 0.35rem;
+    }
+
+    .marcador-imagen-vacio span {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .contenido-dia {
+      padding: 2.1rem 2.25rem;
+    }
+
+    .bloque {
+      margin-bottom: 2rem;
+    }
+
+    .bloque:last-child {
+      margin-bottom: 0;
+    }
+
+    .bloque h3 {
+      font-size: 1.55rem;
+      color: var(--granate);
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .caja-escritura {
+      background: rgba(207, 162, 62, 0.08);
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--oro);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .cabecera-escritura {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(207, 162, 62, 0.28);
+    }
+
+    .referencia-titulo {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--granate);
+    }
+
+    .cuerpo-escritura {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.22rem;
+      line-height: 1.8;
+      color: var(--texto);
+    }
+
+    .versiculo-item {
+      margin-bottom: 0.75rem;
+    }
+
+    .num-versiculo {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--granate);
+      background: rgba(207, 162, 62, 0.22);
+      border-radius: 6px;
+      padding: 0.1rem 0.42rem;
+      margin-right: 0.45rem;
+      vertical-align: middle;
+    }
+
+    .marco-video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      background: var(--granate-oscuro);
+      box-shadow: 0 10px 24px rgba(24, 3, 8, 0.14);
+    }
+
+    .marco-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .cita-lider {
+      background: rgba(70, 12, 25, 0.04);
+      border-left: 4px solid var(--granate);
+      border-radius: 0 14px 14px 0;
+      padding: 1.35rem 1.6rem;
+    }
+
+    .cita-lider blockquote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 0.65rem;
+    }
+
+    .cita-fuente {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--granate);
+    }
+
+    .cita-fuente a {
+      color: var(--granate);
+    }
+
+    .aviso-privacidad {
+      background: rgba(207, 162, 62, 0.13);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.86rem;
+      margin-bottom: 0.9rem;
+    }
+
+    textarea.area-diario {
+      width: 100%;
+      min-height: 150px;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      color: var(--texto);
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    textarea.area-diario:focus {
+      outline: none;
+      border-color: var(--oro);
+    }
+
+    .fila-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.9rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--oro);
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-granate {
+      background: linear-gradient(145deg, var(--granate-medio), var(--granate-oscuro));
+      color: var(--oro-claro);
+    }
+
+    .btn-claro {
+      background: var(--tarjeta);
+      color: var(--granate);
+    }
+
+    .btn-completado {
+      background: var(--oro);
+      color: var(--granate-oscuro);
+    }
+
+    .pie-navegacion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.3rem 2.25rem;
+      border-top: 1px solid var(--borde);
+      background: rgba(207, 162, 62, 0.06);
+    }
+  </style>
+</head>
+<body>
+  <header class="cabecera-hero">
+    <div class="barra-superior">
+      <a class="enlace-volver" id="enlaceVolver" href="index.html">← Volver al calendario</a>
+      <div class="grupo-derecha-barra">
+        <span class="etiqueta-jornada" id="etiquetaJornada">Jornada 6 de 12 · 19 de diciembre</span>
+        <div class="selector-idioma" role="group" aria-label="Selector de idioma">
+          <button type="button" class="btn-idioma activo" id="btnLangEs" data-lang="es">CAS</button>
+          <button type="button" class="btn-idioma" id="btnLangCa" data-lang="ca">CAT</button>
+        </div>
+      </div>
+    </div>
+    <h1 id="tituloHero">Preparando el corazón para la Navidad</h1>
+    <p class="subtitulo-hero" id="subtituloHero">Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento.</p>
+  </header>
+
+  <main class="contenedor">
+    <article class="tarjeta-principal">
+      <div class="portada-dia">
+        <div class="info-dia">
+          <div class="fecha-kicker" id="fechaKicker">19 de diciembre</div>
+          <h2 id="tituloDia">El nacimiento del Salvador en Belén y el anuncio a los pastores</h2>
+          <p class="resumen-dia" id="resumenDia">Lee el nacimiento de Jesús y el gozo de los pastores y María en Lucas 2:1, 4–16, 19.</p>
+          <div class="fila-botones">
+            <button type="button" class="btn btn-granate" id="btnCompletar">Marcar jornada como completada</button>
+          </div>
+        </div>
+
+        <aside class="marco-imagen">
+          <img id="imgDia" src="dia-19.jpg" alt="Ilustración para el 19 de diciembre"
+               onerror="this.style.display='none'; document.getElementById('placeholderImg').style.display='block';" />
+          <div class="marcador-imagen-vacio" id="placeholderImg" style="display:none;">
+            <strong id="placeholderTitulo">Imagen del 19 de diciembre</strong>
+            <span id="placeholderDesc">Sube tu imagen a GitHub (ej. <code>dia-19.jpg</code>) y dime su nombre para enlazarla aquí.</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="contenido-dia">
+        <section class="bloque">
+          <h3 id="tituloContexto">Contexto histórico y narración</h3>
+          <div id="cuerpoContexto">
+            <p>Un edicto de censo llevó a José y a María desde Nazaret hasta Belén, la ciudad de David. Allí, en la sencillez de un pesebre por no haber lugar en el mesón, nació el Salvador del mundo, envuelto en pañales.</p>
+            <p style="margin-top: 0.75rem;">Esa misma noche, un ángel anunció la buena nueva de gran gozo a humildes pastores que velaban en el campo, acompañado por la alabanza de la hueste celestial. Los pastores acudieron presurosos a Belén y María guardó y meditó todas estas cosas en su corazón.</p>
+          </div>
+        </section>
+
+        <section class="bloque">
+          <h3 id="tituloEscritura">Escritura del día</h3>
+          <div class="caja-escritura">
+            <div class="cabecera-escritura">
+              <span class="referencia-titulo" id="refTitulo">Lucas 2:1, 4–16, 19</span>
+              <div class="fila-botones" style="margin-top:0;">
+                <a class="btn btn-claro" id="btnBiblioteca" href="https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=spa" target="_blank" rel="noopener">Leer en Biblioteca del Evangelio →</a>
+                <a class="btn btn-granate" id="btnPdfComicCas" href="dia-19.pdf" download="dia-19.pdf">⬇ Historia ilustrada (CAS · PDF)</a>
+                <a class="btn btn-granate" id="btnPdfComicCat" href="dia-19-cat.pdf" download="dia-19-cat.pdf">⬇ Història il·lustrada (CAT · PDF)</a>
+              </div>
+            </div>
+
+            <div class="cuerpo-escritura" id="textoEscritura"></div>
+          </div>
+        </section>
+
+        <section class="bloque">
+          <h3 id="tituloEnsenanza">Enseñanza de líderes</h3>
+          <div class="cita-lider">
+            <blockquote id="citaTexto">“El nacimiento del Salvador trajo una luz que disipa el temor y ofrece paz duradera a todos los que acuden a Él.”</blockquote>
+            <div class="cita-fuente" id="citaFuente">
+              Presidente Henry B. Eyring · “Probados y fortalecidos en Cristo”, Conferencia General de octubre de 2025 ·
+              <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/10/47eyring?lang=spa" target="_blank" rel="noopener">Discurso oficial</a> ·
+              <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>
+            </div>
+          </div>
+        </section>
+
+         <section class="bloque">
+          <h3 id="tituloDiario">Mi diario de Adviento</h3>
+          <div class="aviso-privacidad" id="avisoPrivacidad">
+            🔒 <strong>Privacidad garantizada:</strong> Tus notas se guardan exclusivamente en la memoria local de este navegador y dispositivo. Nadie más puede verlas ni acceder a ellas.
+          </div>
+          <textarea class="area-diario" id="notaDia" placeholder="Escribe aquí tus pensamientos, impresiones o reflexiones familiares para el 19 de diciembre..."></textarea>
+          <div class="fila-botones">
+            <button type="button" class="btn btn-claro" id="btnDescargarDia">⬇ Descargar nota de este día</button>
+            <span id="estadoGuardado" style="font-size:0.82rem; color:var(--texto-tenue);"></span>
+          </div>
+        </section>
+      </div>
+
+      <nav class="pie-navegacion" aria-label="Navegación entre jornadas">
+        <a class="btn btn-claro" id="btnAnterior" href="dia-18.html">← Anterior: 18 de diciembre</a>
+        <a class="btn btn-granate" id="btnSiguiente" href="dia-20.html">Siguiente: 20 de diciembre →</a>
+      </nav>
+    </article>
+  </main>
+
+  <script>
+    const DIA_ACTUAL = 19;
+    const CLAVE_COMPLETADOS = "adviento12_completados_v1";
+    const CLAVE_NOTAS = "adviento12_notas_v1";
+    const CLAVE_IDIOMA = "adviento12_idioma_v1";
+
+    const CONTENIDO = {
+      es: {
+        htmlLang: "es",
+        pageTitle: "19 de diciembre · Preparando el corazón para la Navidad",
+        enlaceVolver: "← Volver al calendario",
+        etiquetaJornada: "Jornada 6 de 12 · 19 de diciembre",
+        tituloHero: "Preparando el corazón para la Navidad",
+        subtituloHero: "Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento.",
+        fechaKicker: "19 de diciembre",
+        tituloDia: "El nacimiento del Salvador en Belén y el anuncio a los pastores",
+        resumenDia: "Lee el nacimiento de Jesús y el gozo de los pastores y María en Lucas 2:1, 4–16, 19.",
+        btnCompletarNo: "Marcar jornada como completada",
+        btnCompletarSi: "✓ Jornada completada",
+        imgAlt: "Ilustración para el 19 de diciembre",
+        placeholderTitulo: "Imagen del 19 de diciembre",
+        placeholderDesc: "Sube tu imagen a GitHub (ej. <code>dia-19.jpg</code>) y dime su nombre para enlazarla aquí.",
+        tituloContexto: "Contexto histórico y narración",
+        cuerpoContexto: `
+          <p>Un edicto de censo llevó a José y a María desde Nazaret hasta Belén, la ciudad de David. Allí, en la sencillez de un pesebre por no haber lugar en el mesón, nació el Salvador del mundo, envuelto en pañales.</p>
+          <p style="margin-top: 0.75rem;">Esa misma noche, un ángel anunció la buena nueva de gran gozo a humildes pastores que velaban en el campo, acompañado por la alabanza de la hueste celestial. Los pastores acudieron presurosos a Belén y María guardó y meditó todas estas cosas en su corazón.</p>
+        `,
+        tituloEscritura: "Escritura del día",
+        refTitulo: "Lucas 2:1, 4–16, 19",
+        btnBibliotecaTexto: "Leer en Biblioteca del Evangelio →",
+        btnBibliotecaHref: "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=spa",
+        btnPdfCasTexto: "⬇ Historia ilustrada (CAS · PDF)",
+        btnPdfCatTexto: "⬇ Història il·lustrada (CAT · PDF)",
+        versiculos: [
+          [1, "Y aconteció en aquellos días que salió un edicto de parte de Augusto César, que toda la tierra fuese empadronada."],
+          [4, "Entonces subió José de Galilea, de la ciudad de Nazaret, a Judea, a la ciudad de David, que se llama Belén, por cuanto era de la casa y familia de David,"],
+          [5, "para ser empadronado con María, su mujer, desposada con él, la que estaba encinta."],
+          [6, "Y aconteció que estando ellos allí, se cumplieron los días en que ella había de dar a luz."],
+          [7, "Y dio a luz a su hijo primogénito, y lo envolvió en pañales y lo acostó en un pesebre, porque no había lugar para ellos en el mesón."],
+          [8, "Y había pastores en la misma región, que velaban y guardaban las vigilias de la noche sobre sus rebaños."],
+          [9, "Y he aquí, se les presentó un ángel del Señor, y la gloria del Señor los rodeó de resplandor; y tuvieron gran temor."],
+          [10, "Pero el ángel les dijo: No temáis, porque he aquí os doy nuevas de gran gozo, que serán para todo el pueblo:"],
+          [11, "que os ha nacido hoy, en la ciudad de David, un Salvador, que es Cristo el Señor."],
+          [12, "Y esto os servirá de señal: Hallaréis al niño envuelto en pañales, acostado en un pesebre."],
+          [13, "Y repentinamente apareció con el ángel una multitud de las huestes celestiales, que alababan a Dios y decían:"],
+          [14, "¡Gloria a Dios en las alturas, y en la tierra paz, buena voluntad para con los hombres!"],
+          [15, "Y aconteció que cuando los ángeles se fueron de ellos al cielo, los pastores se dijeron los unos a los otros: Pasemos, pues, hasta Belén, y veamos esto que ha sucedido y que el Señor nos ha manifestado."],
+          [16, "Y vinieron deprisa y hallaron a María, y a José, y al niño acostado en el pesebre."],
+          [19, "Pero María guardaba todas estas cosas, meditándolas en su corazón."]
+        ],
+        tituloVideo: "Vídeo recomendado",
+        tituloEnsenanza: "Enseñanza de líderes",
+        citaTexto: "“El nacimiento del Salvador trajo una luz que disipa el temor y ofrece paz duradera a todos los que acuden a Él.”",
+        citaFuente: `Presidente Henry B. Eyring · “Probados y fortalecidos en Cristo”, Conferencia General de octubre de 2025 · <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/10/47eyring?lang=spa" target="_blank" rel="noopener">Discurso oficial</a> · <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>`,
+        tituloDiario: "Mi diario de Adviento",
+        avisoPrivacidad: "🔒 <strong>Privacidad garantizada:</strong> Tus notas se guardan exclusivamente en la memoria local de este navegador y dispositivo. Nadie más puede verlas ni acceder a ellas.",
+        placeholderNota: "Escribe aquí tus pensamientos, impresiones o reflexiones familiares para el 19 de diciembre...",
+        btnDescargarDia: "⬇ Descargar nota de este día",
+        guardadoAuto: "✓ Guardado automáticamente en tu navegador.",
+        sinAnotaciones: "(Sin anotaciones registradas para este día)",
+        archivoTitulo: "Preparando el corazón para la Navidad",
+        archivoSub: "19 de diciembre (Lucas 2:1, 4–16, 19)",
+        archivoNombre: "diario-adviento-19-diciembre.txt",
+        btnAnterior: "← Anterior: 18 de diciembre",
+        btnSiguiente: "Siguiente: 20 de diciembre →"
+      },
+      ca: {
+        htmlLang: "ca",
+        pageTitle: "19 de desembre · Preparant el cor per al Nadal",
+        enlaceVolver: "← Tornar al calendari",
+        etiquetaJornada: "Jornada 6 de 12 · 19 de desembre",
+        tituloHero: "Preparant el cor per al Nadal",
+        subtituloHero: "Dotze jornades de lectura i estudi centrats en el Salvador i el Seu naixement.",
+        fechaKicker: "19 de desembre",
+        tituloDia: "El naixement del Salvador a Betlem i l’anunci als pastors",
+        resumenDia: "Llegeix el naixement de Jesús i el goig dels pastors i Maria a Lluc 2:1, 4–16, 19.",
+        btnCompletarNo: "Marcar jornada com a completada",
+        btnCompletarSi: "✓ Jornada completada",
+        imgAlt: "Il·lustració per al 19 de desembre",
+        placeholderTitulo: "Imatge del 19 de desembre",
+        placeholderDesc: "Puja la teva imatge a GitHub (ex. <code>dia-19.jpg</code>) per enllaçar-la aquí.",
+        tituloContexto: "Context històric i narració",
+        cuerpoContexto: `
+          <p>Un edicte de cens va dur Josep i Maria des de Natzaret fins a Betlem, la ciutat de David. Allà, en la senzillesa d’una menjadora per no haver-hi lloc a l’hostal, va néixer el Salvador del món, embolcallat amb bolquers.</p>
+          <p style="margin-top: 0.75rem;">Aquella mateixa nit, un àngel va anunciar la bona nova de gran goig a humils pastors que vetllaven al camp, acompanyat per la lloança de l’host celestial. Els pastors van anar de pressa a Betlem i Maria va guardar i va meditar totes aquestes coses en el seu cor.</p>
+        `,
+        tituloEscritura: "Escriptura del dia",
+        refTitulo: "Lluc 2:1, 4–16, 19",
+        btnBibliotecaTexto: "Llegir a la Bíblia (BCI) →",
+        btnBibliotecaHref: "https://www.bci.cat/biblia/capitol/1163",
+        btnPdfCasTexto: "⬇ Historia ilustrada (CAS · PDF)",
+        btnPdfCatTexto: "⬇ Història il·lustrada (CAT · PDF)",
+        versiculos: [
+          [1, "I va succeir en aquells dies que va sortir un edicte d’August Cèsar perquè tota la terra fos empadronada."],
+          [4, "Aleshores Josep va pujar de Galilea, de la ciutat de Natzaret, a Judea, a la ciutat de David, que es diu Betlem, perquè era de la casa i família de David,"],
+          [5, "per ser empadronat amb Maria, la seva esposa, promesa amb ell, la qual estava encinta."],
+          [6, "I va succeir que mentre eren allà, es van complir els dies en què ella havia de donar a llum."],
+          [7, "I va donar a llum el seu fill primogènit, i el va embolcallar amb bolquers i el va posar en una menjadora, perquè no hi havia lloc per a ells a l’hostal."],
+          [8, "I hi havia pastors en la mateixa regió, que vetllaven i guardaven les vetlles de la nit sobre els seus ramats."],
+          [9, "I heus aquí, se’ls va presentar un àngel del Senyor, i la glòria del Senyor els va envoltar d’resplendor; i van tenir gran temor."],
+          [10, "Però l’àngel els va dir: No tingueu por, perquè heus aquí que us dono notícies de gran goig, que seran per a tot el poble:"],
+          [11, "que avui us ha nascut, a la ciutat de David, un Salvador, que és Crist el Senyor."],
+          [12, "I això us servirà de senyal: Trobareu l’infant embolcallat amb bolquers, posat en una menjadora."],
+          [13, "I de sobte va aparèixer amb l’àngel una multitud de l’host celestial, que lloaven Déu i deien:"],
+          [14, "Glòria a Déu a les altures, i a la terra pau, bona voluntat envers els homes!"],
+          [15, "I va succeir que quan els àngels se’n van anar d’ells al cel, els pastors es van dir els uns als altres: Anem, doncs, fins a Betlem, i vegem això que ha succeït i que el Senyor ens ha manifestat."],
+          [16, "I van venir de pressa i van trobar Maria, i Josep, i l’infant posat en la menjadora."],
+          [19, "Però Maria guardava totes aquestes coses, meditant-les en el seu cor."]
+        ],
+        tituloVideo: "Vídeo recomanat",
+        tituloEnsenanza: "Ensenyament de líders",
+        citaTexto: "«El naixement del Salvador va portar una llum que dissipa el temor i ofereix pau duradora a tots aquells que acudeixen a Ell.»",
+        citaFuente: `President Henry B. Eyring · «Probados y fortalecidos en Cristo», Conferència General d’octubre de 2025 · <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/10/47eyring?lang=spa" target="_blank" rel="noopener">Discurs oficial</a> · <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>`,
+        tituloDiario: "El meu diari d’Advent",
+        avisoPrivacidad: "🔒 <strong>Privacitat garantida:</strong> Les teves notes es desen exclusivament a la memòria local d’aquest navegador i dispositiu. Ningú més no les pot veure ni accedir-hi.",
+        placeholderNota: "Escriu aquí els teus pensaments, impressions o reflexions familiars per al 19 de desembre...",
+        btnDescargarDia: "⬇ Descarregar nota d’aquest dia",
+        guardadoAuto: "✓ Desat automàticament al teu navegador.",
+        sinAnotaciones: "(Sense anotacions registrades per a aquest dia)",
+        archivoTitulo: "Preparant el cor per al Nadal",
+        archivoSub: "19 de desembre (Lluc 2:1, 4–16, 19)",
+        archivoNombre: "diari-advent-19-desembre.txt",
+        btnAnterior: "← Anterior: 18 de desembre",
+        btnSiguiente: "Següent: 20 de desembre →"
+      }
+    };
+
+    let idiomaActual = localStorage.getItem(CLAVE_IDIOMA) || "es";
+    if (!CONTENIDO[idiomaActual]) idiomaActual = "es";
+
+    function obtenerCompletados() {
+      return new Set(JSON.parse(localStorage.getItem(CLAVE_COMPLETADOS) || "[]"));
+    }
+
+    function obtenerNotas() {
+      return JSON.parse(localStorage.getItem(CLAVE_NOTAS) || "{}");
+    }
+
+    const btnCompletar = document.getElementById("btnCompletar");
+    function actualizarBotonCompletado() {
+      const t = CONTENIDO[idiomaActual];
+      const hecho = obtenerCompletados().has(DIA_ACTUAL);
+      btnCompletar.textContent = hecho ? t.btnCompletarSi : t.btnCompletarNo;
+      btnCompletar.classList.toggle("btn-completado", hecho);
+    }
+
+    function aplicarIdioma(lang) {
+      idiomaActual = lang;
+      localStorage.setItem(CLAVE_IDIOMA, lang);
+      const t = CONTENIDO[lang];
+
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      document.getElementById("enlaceVolver").textContent = t.enlaceVolver;
+      document.getElementById("etiquetaJornada").textContent = t.etiquetaJornada;
+      document.getElementById("tituloHero").textContent = t.tituloHero;
+      document.getElementById("subtituloHero").textContent = t.subtituloHero;
+      document.getElementById("fechaKicker").textContent = t.fechaKicker;
+      document.getElementById("tituloDia").textContent = t.tituloDia;
+      document.getElementById("resumenDia").textContent = t.resumenDia;
+      document.getElementById("imgDia").alt = t.imgAlt;
+      document.getElementById("placeholderTitulo").textContent = t.placeholderTitulo;
+      document.getElementById("placeholderDesc").innerHTML = t.placeholderDesc;
+      document.getElementById("tituloContexto").textContent = t.tituloContexto;
+      document.getElementById("cuerpoContexto").innerHTML = t.cuerpoContexto;
+      document.getElementById("tituloEscritura").textContent = t.tituloEscritura;
+      document.getElementById("refTitulo").textContent = t.refTitulo;
+
+      const btnBib = document.getElementById("btnBiblioteca");
+      btnBib.textContent = t.btnBibliotecaTexto;
+      btnBib.href = t.btnBibliotecaHref;
+
+      document.getElementById("btnPdfComicCas").textContent = t.btnPdfCasTexto;
+      document.getElementById("btnPdfComicCat").textContent = t.btnPdfCatTexto;
+
+      const contVersiculos = document.getElementById("textoEscritura");
+      contVersiculos.innerHTML = t.versiculos
+        .map(([num, txt]) => `<p class="versiculo-item"><span class="num-versiculo">${num}</span> ${txt}</p>`)
+        .join("");
+
+      document.getElementById("tituloVideo").textContent = t.tituloVideo;
+      document.getElementById("tituloEnsenanza").textContent = t.tituloEnsenanza;
+      document.getElementById("citaTexto").textContent = t.citaTexto;
+      document.getElementById("citaFuente").innerHTML = t.citaFuente;
+      document.getElementById("tituloDiario").textContent = t.tituloDiario;
+      document.getElementById("avisoPrivacidad").innerHTML = t.avisoPrivacidad;
+      document.getElementById("notaDia").placeholder = t.placeholderNota;
+      document.getElementById("btnDescargarDia").textContent = t.btnDescargarDia;
+      document.getElementById("btnAnterior").textContent = t.btnAnterior;
+      document.getElementById("btnSiguiente").textContent = t.btnSiguiente;
+
+      document.getElementById("btnLangEs").classList.toggle("activo", lang === "es");
+      document.getElementById("btnLangCa").classList.toggle("activo", lang === "ca");
+
+      actualizarBotonCompletado();
+    }
+
+    document.getElementById("btnLangEs").addEventListener("click", () => aplicarIdioma("es"));
+    document.getElementById("btnLangCa").addEventListener("click", () => aplicarIdioma("ca"));
+
+    btnCompletar.addEventListener("click", () => {
+      const set = obtenerCompletados();
+      if (set.has(DIA_ACTUAL)) set.delete(DIA_ACTUAL);
+      else set.add(DIA_ACTUAL);
+      localStorage.setItem(CLAVE_COMPLETADOS, JSON.stringify([...set]));
+      actualizarBotonCompletado();
+    });
+
+    const areaNota = document.getElementById("notaDia");
+    const estadoGuardado = document.getElementById("estadoGuardado");
+    areaNota.value = obtenerNotas()[DIA_ACTUAL] || "";
+
+    areaNota.addEventListener("input", () => {
+      const notas = obtenerNotas();
+      notas[DIA_ACTUAL] = areaNota.value;
+      localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas));
+      estadoGuardado.textContent = CONTENIDO[idiomaActual].guardadoAuto;
+    });
+
+    document.getElementById("btnDescargarDia").addEventListener("click", () => {
+      const t = CONTENIDO[idiomaActual];
+      const texto = areaNota.value.trim() || t.sinAnotaciones;
+      const contenido = `${t.archivoTitulo}\n${t.archivoSub}\n\n${texto}`;
+      const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = t.archivoNombre;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    aplicarIdioma(idiomaActual);
+  </script>
+</body>
+</html>
