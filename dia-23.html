@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>23 de diciembre · Preparando el corazón para la Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --granate-oscuro: #180308;
+      --granate: #460c19;
+      --granate-medio: #631325;
+      --oro: #cfa23e;
+      --oro-claro: #f0d58c;
+      --oro-suave: #fbf0cf;
+      --marfil: #faf6ef;
+      --tarjeta: #fffdf9;
+      --texto: #231317;
+      --texto-tenue: #5d484e;
+      --borde: rgba(207, 162, 62, 0.4);
+      --sombra: 0 20px 44px rgba(24, 3, 8, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--marfil);
+      color: var(--texto);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    .cabecera-hero {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(240, 213, 140, 0.16), transparent 58%),
+        linear-gradient(170deg, var(--granate-oscuro) 0%, var(--granate) 52%, #2b0710 100%);
+      color: #fffdf9;
+      padding: 2.2rem 1.25rem 4rem;
+      text-align: center;
+      border-bottom: 2px solid var(--oro);
+    }
+
+    .barra-superior {
+      max-width: 980px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .grupo-derecha-barra {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .selector-idioma {
+      display: inline-flex;
+      background: rgba(24, 3, 8, 0.55);
+      border: 1px solid rgba(240, 213, 140, 0.45);
+      border-radius: 999px;
+      padding: 0.18rem;
+      gap: 0.2rem;
+    }
+
+    .btn-idioma {
+      background: transparent;
+      border: none;
+      color: var(--oro-suave);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-idioma:hover {
+      background: rgba(240, 213, 140, 0.16);
+    }
+
+    .btn-idioma.activo {
+      background: var(--oro);
+      color: var(--granate-oscuro);
+    }
+
+    .enlace-volver {
+      color: var(--oro-claro);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(240, 213, 140, 0.4);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .enlace-volver:hover {
+      background: rgba(240, 213, 140, 0.16);
+    }
+
+    .etiqueta-jornada {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oro-suave);
+    }
+
+    .cabecera-hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitulo-hero {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--oro-suave);
+      font-size: 0.98rem;
+    }
+
+    .contenedor {
+      max-width: 980px;
+      margin: -2.4rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .tarjeta-principal {
+      background: var(--tarjeta);
+      border: 1.5px solid var(--borde);
+      border-radius: 22px;
+      box-shadow: var(--sombra);
+      overflow: hidden;
+    }
+
+    .portada-dia {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    @media (max-width: 780px) {
+      .portada-dia { grid-template-columns: 1fr; }
+    }
+
+    .info-dia {
+      padding: 2.1rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .fecha-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--oro);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-dia h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      color: var(--granate);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .resumen-dia {
+      color: var(--texto-tenue);
+      font-size: 0.98rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .marco-imagen {
+      background: linear-gradient(160deg, var(--granate-oscuro), var(--granate));
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-left: 1px solid var(--borde);
+      color: var(--oro-suave);
+      min-height: 240px;
+    }
+
+    @media (max-width: 780px) {
+      .marco-imagen {
+        border-left: none;
+        border-top: 1px solid var(--borde);
+      }
+    }
+
+    .marco-imagen img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid var(--oro-claro);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .marcador-imagen-vacio {
+      border: 1px dashed rgba(240, 213, 140, 0.5);
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem;
+      width: 100%;
+    }
+
+    .marcador-imagen-vacio strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--oro-claro);
+      margin-bottom: 0.35rem;
+    }
+
+    .marcador-imagen-vacio span {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .contenido-dia {
+      padding: 2.1rem 2.25rem;
+    }
+
+    .bloque {
+      margin-bottom: 2rem;
+    }
+
+    .bloque:last-child {
+      margin-bottom: 0;
+    }
+
+    .bloque h3 {
+      font-size: 1.55rem;
+      color: var(--granate);
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .caja-escritura {
+      background: rgba(207, 162, 62, 0.08);
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--oro);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .cabecera-escritura {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(207, 162, 62, 0.28);
+    }
+
+    .referencia-titulo {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--granate);
+    }
+
+    .cuerpo-escritura {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.22rem;
+      line-height: 1.8;
+      color: var(--texto);
+    }
+
+    .versiculo-item {
+      margin-bottom: 0.75rem;
+    }
+
+    .num-versiculo {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--granate);
+      background: rgba(207, 162, 62, 0.22);
+      border-radius: 6px;
+      padding: 0.1rem 0.42rem;
+      margin-right: 0.45rem;
+      vertical-align: middle;
+    }
+
+    .cita-lider {
+      background: rgba(70, 12, 25, 0.04);
+      border-left: 4px solid var(--granate);
+      border-radius: 0 14px 14px 0;
+      padding: 1.35rem 1.6rem;
+    }
+
+    .cita-lider blockquote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 0.65rem;
+    }
+
+    .cita-fuente {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--granate);
+    }
+
+    .cita-fuente a {
+      color: var(--granate);
+    }
+
+    .aviso-privacidad {
+      background: rgba(207, 162, 62, 0.13);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.86rem;
+      margin-bottom: 0.9rem;
+    }
+
+    textarea.area-diario {
+      width: 100%;
+      min-height: 150px;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      color: var(--texto);
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    textarea.area-diario:focus {
+      outline: none;
+      border-color: var(--oro);
+    }
+
+    .fila-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.9rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--oro);
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-granate {
+      background: linear-gradient(145deg, var(--granate-medio), var(--granate-oscuro));
+      color: var(--oro-claro);
+    }
+
+    .btn-claro {
+      background: var(--tarjeta);
+      color: var(--granate);
+    }
+
+    .btn-completado {
+      background: var(--oro);
+      color: var(--granate-oscuro);
+    }
+
+    .pie-navegacion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.3rem 2.25rem;
+      border-top: 1px solid var(--borde);
+      background: rgba(207, 162, 62, 0.06);
+    }
+  </style>
+</head>
+<body>
+  <header class="cabecera-hero">
+    <div class="barra-superior">
+      <a class="enlace-volver" id="enlaceVolver" href="index.html">← Volver al calendario</a>
+      <div class="grupo-derecha-barra">
+        <span class="etiqueta-jornada" id="etiquetaJornada">Jornada 10 de 12 · 23 de diciembre</span>
+        <div class="selector-idioma" role="group" aria-label="Selector de idioma">
+          <button type="button" class="btn-idioma activo" id="btnLangEs" data-lang="es" aria-pressed="true">CAS</button>
+          <button type="button" class="btn-idioma" id="btnLangCa" data-lang="ca" aria-pressed="false">CAT</button>
+        </div>
+      </div>
+    </div>
+    <h1 id="tituloHero">Preparando el corazón para la Navidad</h1>
+    <p class="subtitulo-hero" id="subtituloHero">Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento.</p>
+  </header>
+
+  <main class="contenedor">
+    <article class="tarjeta-principal">
+      <div class="portada-dia">
+        <div class="info-dia">
+          <div class="fecha-kicker" id="fechaKicker">23 de diciembre</div>
+          <h2 id="tituloDia">El testimonio del profeta José Smith sobre el Salvador</h2>
+          <p class="resumen-dia" id="resumenDia">Lee el testimonio del profeta José Smith sobre el Salvador en D. y C. 76:19–24, 40–42.</p>
+          <div class="fila-botones">
+            <button type="button" class="btn btn-granate" id="btnCompletar">Marcar jornada como completada</button>
+          </div>
+        </div>
+
+        <aside class="marco-imagen">
+          <img id="imgDia" src="dia-23.jpg" alt="Ilustración para el 23 de diciembre"
+               onerror="this.style.display='none'; document.getElementById('placeholderImg').style.display='block';" />
+          <div class="marcador-imagen-vacio" id="placeholderImg" style="display:none;">
+            <strong id="placeholderTitulo">Imagen del 23 de diciembre</strong>
+            <span id="placeholderDesc">Sube tu imagen a GitHub (ej. <code>dia-23.jpg</code>) y dime su nombre para enlazarla aquí.</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="contenido-dia">
+        <section class="bloque">
+          <h3 id="tituloContexto">Contexto histórico y narración</h3>
+          <div id="cuerpoContexto">
+            <p>El 16 de febrero de 1832, en el piso superior de la casa de John Johnson en Hiram, Ohio, José Smith y Sidney Rigdon trabajaban en la traducción inspirada del Evangelio de Juan. Al meditar en la resurrección de los justos y de los injustos (Juan 5:29), el Señor tocó los ojos de su entendimiento y les concedió una visión abierta de los cielos.</p>
+            <p style="margin-top: 0.75rem;">Contemplaron al Hijo Unigénito sentado a la diestra del Padre, rodeado de santos ángeles, y proclamaron uno de los testimonios más solemnes de la Restauración: <strong>¡Que Él vive!</strong> Aquel Niño que nació en Belén es el Creador de los mundos y el Redentor que vino para limpiar y salvar a toda la obra de Sus manos.</p>
+          </div>
+        </section>
+
+        <section class="bloque">
+          <h3 id="tituloEscritura">Escritura del día</h3>
+          <div class="caja-escritura">
+            <div class="cabecera-escritura">
+              <span class="referencia-titulo" id="refTitulo">D. y C. 76:19–24, 40–42</span>
+              <div class="fila-botones" style="margin-top:0;">
+                <a class="btn btn-claro" id="btnBiblioteca" href="https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/76?lang=spa" target="_blank" rel="noopener">Leer en Biblioteca del Evangelio →</a>
+                <a class="btn btn-granate" id="btnPdfComicCas" href="dia-23.pdf" download="dia-23.pdf">⬇ Historia ilustrada (CAS · PDF)</a>
+                <a class="btn btn-granate" id="btnPdfComicCat" href="dia-23-cat.pdf" download="dia-23-cat.pdf">⬇ Història il·lustrada (CAT · PDF)</a>
+              </div>
+            </div>
+
+            <div class="cuerpo-escritura" id="textoEscritura"></div>
+          </div>
+        </section>
+
+        <section class="bloque">
+          <h3 id="tituloEnsenanza">Enseñanza de líderes</h3>
+          <div class="cita-lider">
+            <blockquote id="citaTexto">“Podría decirse que el Plan de Salvación es un plan de felicidad precisamente porque es el ‘plan de misericordia’.”</blockquote>
+            <div class="cita-fuente" id="citaFuente">
+              Élder James R. Rasband · “El plan de la misericordia”, Conferencia General de abril de 2025 ·
+              <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/04/33rasband?lang=spa" target="_blank" rel="noopener">Discurso oficial</a> ·
+              <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloque">
+          <h3 id="tituloDiario">Mi diario de Adviento</h3>
+          <div class="aviso-privacidad" id="avisoPrivacidad">
+            🔒 <strong>Privacidad garantizada:</strong> Tus notas se guardan exclusivamente en la memoria local de este navegador y dispositivo. Nadie más puede verlas ni acceder a ellas.
+          </div>
+          <textarea class="area-diario" id="notaDia" placeholder="Escribe aquí tus pensamientos, impresiones o reflexiones familiares para el 23 de diciembre..."></textarea>
+          <div class="fila-botones">
+            <button type="button" class="btn btn-claro" id="btnDescargarDia">⬇ Descargar nota de este día</button>
+            <span id="estadoGuardado" style="font-size:0.82rem; color:var(--texto-tenue);"></span>
+          </div>
+        </section>
+      </div>
+
+      <nav class="pie-navegacion" aria-label="Navegación entre jornadas">
+        <a class="btn btn-claro" id="btnAnterior" href="dia-22.html">← Anterior: 22 de diciembre</a>
+        <a class="btn btn-granate" id="btnSiguiente" href="dia-24.html">Siguiente: 24 de diciembre →</a>
+      </nav>
+    </article>
+  </main>
+
+  <script>
+    const DIA_ACTUAL = 23;
+    const CLAVE_COMPLETADOS = "adviento12_completados_v1";
+    const CLAVE_NOTAS = "adviento12_notas_v1";
+    const CLAVE_IDIOMA = "adviento12_idioma_v1";
+
+    const CONTENIDO = {
+      es: {
+        htmlLang: "es",
+        pageTitle: "23 de diciembre · Preparando el corazón para la Navidad",
+        enlaceVolver: "← Volver al calendario",
+        etiquetaJornada: "Jornada 10 de 12 · 23 de diciembre",
+        tituloHero: "Preparando el corazón para la Navidad",
+        subtituloHero: "Doce jornadas de lectura y estudio centrados en el Salvador y Su nacimiento.",
+        fechaKicker: "23 de diciembre",
+        tituloDia: "El testimonio del profeta José Smith sobre el Salvador",
+        resumenDia: "Lee el testimonio del profeta José Smith sobre el Salvador en D. y C. 76:19–24, 40–42.",
+        btnCompletarNo: "Marcar jornada como completada",
+        btnCompletarSi: "✓ Jornada completada",
+        imgAlt: "Ilustración para el 23 de diciembre",
+        placeholderTitulo: "Imagen del 23 de diciembre",
+        placeholderDesc: "Sube tu imagen a GitHub (ej. <code>dia-23.jpg</code>) y dime su nombre para enlazarla aquí.",
+        tituloContexto: "Contexto histórico y narración",
+        cuerpoContexto: `
+          <p>El 16 de febrero de 1832, en el piso superior de la casa de John Johnson en Hiram, Ohio, José Smith y Sidney Rigdon trabajaban en la traducción inspirada del Evangelio de Juan. Al meditar en la resurrección de los justos y de los injustos (Juan 5:29), el Señor tocó los ojos de su entendimiento y les concedió una visión abierta de los cielos.</p>
+          <p style="margin-top: 0.75rem;">Contemplaron al Hijo Unigénito sentado a la diestra del Padre, rodeado de santos ángeles, y proclamaron uno de los testimonios más solemnes de la Restauración: <strong>¡Que Él vive!</strong> Aquel Niño que nació en Belén es el Creador de los mundos y el Redentor que vino para limpiar y salvar a toda la obra de Sus manos.</p>
+        `,
+        tituloEscritura: "Escritura del día",
+        refTitulo: "D. y C. 76:19–24, 40–42",
+        btnBibliotecaTexto: "Leer en Biblioteca del Evangelio →",
+        btnBibliotecaHref: "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/76?lang=spa",
+        btnPdfCasTexto: "⬇ Historia ilustrada (CAS · PDF)",
+        btnPdfCatTexto: "⬇ Història il·lustrada (CAT · PDF)",
+        versiculos: [
+          [19, "Y mientras meditábamos en estas cosas, el Señor tocó los ojos de nuestro entendimiento y fueron abiertos, y la gloria del Señor brilló alrededor."],
+          [20, "Y vimos la gloria del Hijo, a la diestra del Padre, y recibimos de su plenitud;"],
+          [21, "y vimos a los santos ángeles y a los que son santificados delante de su trono, adorando a Dios y al Cordero, y lo adoran para siempre jamás."],
+          [22, "Y ahora, después de los muchos testimonios que se han dado de él, este es el testimonio, el último de todos, que nosotros damos de él: ¡Que vive!"],
+          [23, "Porque lo vimos, sí, a la diestra de Dios; y oímos la voz testificar que él es el Unigénito del Padre;"],
+          [24, "que por él, por medio de él y de él los mundos son y fueron creados, y sus habitantes son engendrados hijos e hijas para Dios."],
+          [40, "Y este es el evangelio, las buenas nuevas, que la voz de los cielos nos testificó:"],
+          [41, "Que vino al mundo, sí, Jesús, para ser crucificado por el mundo y para llevar los pecados del mundo, y para santificarlo y limpiarlo de toda iniquidad;"],
+          [42, "para que por medio de él fuesen salvos todos aquellos a quienes el Padre había puesto en su poder y había hecho mediante él;"]
+        ],
+        tituloEnsenanza: "Enseñanza de líderes",
+        citaTexto: "“Podría decirse que el Plan de Salvación es un plan de felicidad precisamente porque es el ‘plan de misericordia’.”",
+        citaFuente: `Élder James R. Rasband · “El plan de la misericordia”, Conferencia General de abril de 2025 · <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/04/33rasband?lang=spa" target="_blank" rel="noopener">Discurso oficial</a> · <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>`,
+        tituloDiario: "Mi diario de Adviento",
+        avisoPrivacidad: "🔒 <strong>Privacidad garantizada:</strong> Tus notas se guardan exclusivamente en la memoria local de este navegador y dispositivo. Nadie más puede verlas ni acceder a ellas.",
+        placeholderNota: "Escribe aquí tus pensamientos, impresiones o reflexiones familiares para el 23 de diciembre...",
+        btnDescargarDia: "⬇ Descargar nota de este día",
+        guardadoAuto: "✓ Guardado automáticamente en tu navegador.",
+        sinAnotaciones: "(Sin anotaciones registradas para este día)",
+        archivoTitulo: "Preparando el corazón para la Navidad",
+        archivoSub: "23 de diciembre (D. y C. 76:19–24, 40–42)",
+        archivoNombre: "diario-adviento-23-diciembre.txt",
+        btnAnterior: "← Anterior: 22 de diciembre",
+        btnSiguiente: "Siguiente: 24 de diciembre →"
+      },
+      ca: {
+        htmlLang: "ca",
+        pageTitle: "23 de desembre · Preparant el cor per al Nadal",
+        enlaceVolver: "← Tornar al calendari",
+        etiquetaJornada: "Jornada 10 de 12 · 23 de desembre",
+        tituloHero: "Preparant el cor per al Nadal",
+        subtituloHero: "Dotze jornades de lectura i estudi centrats en el Salvador i el Seu naixement.",
+        fechaKicker: "23 de desembre",
+        tituloDia: "El testimoni del profeta Josep Smith sobre el Salvador",
+        resumenDia: "Llegeix el testimoni del profeta Josep Smith sobre el Salvador a D. i C. 76:19–24, 40–42.",
+        btnCompletarNo: "Marcar jornada com a completada",
+        btnCompletarSi: "✓ Jornada completada",
+        imgAlt: "Il·lustració per al 23 de desembre",
+        placeholderTitulo: "Imatge del 23 de desembre",
+        placeholderDesc: "Puja la teva imatge a GitHub (ex. <code>dia-23.jpg</code>) per enllaçar-la aquí.",
+        tituloContexto: "Context històric i narració",
+        cuerpoContexto: `
+          <p>El 16 de febrer de 1832, al pis superior de la casa de John Johnson a Hiram, Ohio, Josep Smith i Sidney Rigdon treballaven en la traducció inspirada de l’Evangeli de Joan. En meditar en la resurrecció dels justos i dels injustos (Joan 5:29), el Senyor va tocar els ulls del seu enteniment i els va concedir una visió oberta dels cels.</p>
+          <p style="margin-top: 0.75rem;">Van contemplar el Fill Unigènit assegut a la dreta del Pare, envoltat de sants àngels, i van proclamar un dels testimonis més solemnes de la Restauració: <strong>Que Ell viu!</strong> Aquell Infant que va néixer a Betlem és el Creador dels mons i el Redemptor que va venir per netejar i salvar tota l’obra de les Seves mans.</p>
+        `,
+        tituloEscritura: "Escriptura del dia",
+        refTitulo: "D. i C. 76:19–24, 40–42",
+        btnBibliotecaTexto: "Llegir a la Biblioteca de l’Evangeli →",
+        btnBibliotecaHref: "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/76?lang=cat",
+        btnPdfCasTexto: "⬇ Historia ilustrada (CAS · PDF)",
+        btnPdfCatTexto: "⬇ Història il·lustrada (CAT · PDF)",
+        versiculos: [
+          [19, "I mentre meditava en aquestes coses, el Senyor va tocar els ulls del nostre enteniment i van ser oberts, i la glòria del Senyor va brillar al voltant."],
+          [20, "I vam veure la glòria del Fill, a la dreta del Pare, i vam rebre de la seva plenitud;"],
+          [21, "i vam veure els sants àngels i aquells que són santificats davant del seu tron, adorant Déu i l’Anyell, i l’adoren per sempre mai."],
+          [22, "I ara, després dels molts testimonis que s’han donat d’ell, aquest és el testimoni, l’últim de tots, que nosaltres donem d’ell: Que viu!"],
+          [23, "Perquè el vam veure, sí, a la dreta de Déu; i vam sentir la veu testificar que ell és l’Unigènit del Pare;"],
+          [24, "que per ell, per mitjà d’ell i d’ell els mons són i van ser creats, i els seus habitants són engendrats fills i filles per a Déu."],
+          [40, "I aquest és l’evangeli, les bones notícies, que la veu dels cels ens va testificar:"],
+          [41, "Que va venir al món, sí, Jesús, per ser crucificat pel món i per portar els pecats del món, i per santificar-lo i netejar-lo de tota iniquitat;"],
+          [42, "perquè per mitjà d’ell fossin salvats tots aquells a qui el Pare havia posat en el seu poder i havia fet mitjançant ell;"]
+        ],
+        tituloEnsenanza: "Ensenyament de líders",
+        citaTexto: "«Es podria dir que el Pla de Salvació és un pla de felicitat precisament perquè és el “pla de misericòrdia”.»",
+        citaFuente: `Èlder James R. Rasband · «El plan de la misericordia», Conferència General d’abril de 2025 · <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/04/33rasband?lang=spa" target="_blank" rel="noopener">Discurs oficial</a> · <a href="https://escrituras.byu.edu/" target="_blank" rel="noopener">escrituras.byu.edu</a>`,
+        tituloDiario: "El meu diari d’Advent",
+        avisoPrivacidad: "🔒 <strong>Privacitat garantida:</strong> Les teves notes es desen exclusivament a la memòria local d’aquest navegador i dispositiu. Ningú més no les pot veure ni accedir-hi.",
+        placeholderNota: "Escriu aquí els teus pensaments, impressions o reflexions familiars per al 23 de desembre...",
+        btnDescargarDia: "⬇ Descarregar nota d’aquest dia",
+        guardadoAuto: "✓ Desat automàticament al teu navegador.",
+        sinAnotaciones: "(Sense anotacions registrades per a aquest dia)",
+        archivoTitulo: "Preparant el cor per al Nadal",
+        archivoSub: "23 de desembre (D. i C. 76:19–24, 40–42)",
+        archivoNombre: "diari-advent-23-desembre.txt",
+        btnAnterior: "← Anterior: 22 de desembre",
+        btnSiguiente: "Següent: 24 de desembre →"
+      }
+    };
+
+    const guardarTexto = (id, valor) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = valor;
+    };
+
+    const guardarHtml = (id, valor) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = valor;
+    };
+
+    let idiomaActual = localStorage.getItem(CLAVE_IDIOMA) || "es";
+    if (!CONTENIDO[idiomaActual]) idiomaActual = "es";
+
+    function obtenerCompletados() {
+      return new Set(JSON.parse(localStorage.getItem(CLAVE_COMPLETADOS) || "[]"));
+    }
+
+    function obtenerNotas() {
+      return JSON.parse(localStorage.getItem(CLAVE_NOTAS) || "{}");
+    }
+
+    const btnCompletar = document.getElementById("btnCompletar");
+    function actualizarBotonCompletado() {
+      if (!btnCompletar) return;
+      const t = CONTENIDO[idiomaActual];
+      const hecho = obtenerCompletados().has(DIA_ACTUAL);
+      btnCompletar.textContent = hecho ? t.btnCompletarSi : t.btnCompletarNo;
+      btnCompletar.classList.toggle("btn-completado", hecho);
+    }
+
+    function aplicarIdioma(lang) {
+      idiomaActual = CONTENIDO[lang] ? lang : "es";
+      localStorage.setItem(CLAVE_IDIOMA, idiomaActual);
+      const t = CONTENIDO[idiomaActual];
+
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      guardarTexto("enlaceVolver", t.enlaceVolver);
+      guardarTexto("etiquetaJornada", t.etiquetaJornada);
+      guardarTexto("tituloHero", t.tituloHero);
+      guardarTexto("subtituloHero", t.subtituloHero);
+      guardarTexto("fechaKicker", t.fechaKicker);
+      guardarTexto("tituloDia", t.tituloDia);
+      guardarTexto("resumenDia", t.resumenDia);
+
+      const imgDia = document.getElementById("imgDia");
+      if (imgDia) imgDia.alt = t.imgAlt;
+
+      guardarTexto("placeholderTitulo", t.placeholderTitulo);
+      guardarHtml("placeholderDesc", t.placeholderDesc);
+      guardarTexto("tituloContexto", t.tituloContexto);
+      guardarHtml("cuerpoContexto", t.cuerpoContexto);
+      guardarTexto("tituloEscritura", t.tituloEscritura);
+      guardarTexto("refTitulo", t.refTitulo);
+
+      const btnBib = document.getElementById("btnBiblioteca");
+      if (btnBib) {
+        btnBib.textContent = t.btnBibliotecaTexto;
+        btnBib.href = t.btnBibliotecaHref;
+      }
+
+      guardarTexto("btnPdfComicCas", t.btnPdfCasTexto);
+      guardarTexto("btnPdfComicCat", t.btnPdfCatTexto);
+
+      const contVersiculos = document.getElementById("textoEscritura");
+      if (contVersiculos) {
+        contVersiculos.innerHTML = t.versiculos
+          .map(([num, txt]) => `<p class="versiculo-item"><span class="num-versiculo">${num}</span> ${txt}</p>`)
+          .join("");
+      }
+
+      guardarTexto("tituloEnsenanza", t.tituloEnsenanza);
+      guardarTexto("citaTexto", t.citaTexto);
+      guardarHtml("citaFuente", t.citaFuente);
+      guardarTexto("tituloDiario", t.tituloDiario);
+      guardarHtml("avisoPrivacidad", t.avisoPrivacidad);
+
+      const notaDia = document.getElementById("notaDia");
+      if (notaDia) notaDia.placeholder = t.placeholderNota;
+
+      guardarTexto("btnDescargarDia", t.btnDescargarDia);
+      guardarTexto("btnAnterior", t.btnAnterior);
+      guardarTexto("btnSiguiente", t.btnSiguiente);
+
+      const btnEs = document.getElementById("btnLangEs");
+      const btnCa = document.getElementById("btnLangCa");
+      const esActivo = idiomaActual === "es";
+      if (btnEs) {
+        btnEs.classList.toggle("activo", esActivo);
+        btnEs.setAttribute("aria-pressed", String(esActivo));
+      }
+      if (btnCa) {
+        btnCa.classList.toggle("activo", !esActivo);
+        btnCa.setAttribute("aria-pressed", String(!esActivo));
+      }
+
+      actualizarBotonCompletado();
+    }
+
+    document.getElementById("btnLangEs")?.addEventListener("click", () => aplicarIdioma("es"));
+    document.getElementById("btnLangCa")?.addEventListener("click", () => aplicarIdioma("ca"));
+
+    btnCompletar?.addEventListener("click", () => {
+      const set = obtenerCompletados();
+      if (set.has(DIA_ACTUAL)) set.delete(DIA_ACTUAL);
+      else set.add(DIA_ACTUAL);
+      localStorage.setItem(CLAVE_COMPLETADOS, JSON.stringify([...set]));
+      actualizarBotonCompletado();
+    });
+
+    const areaNota = document.getElementById("notaDia");
+    const estadoGuardado = document.getElementById("estadoGuardado");
+    if (areaNota) {
+      areaNota.value = obtenerNotas()[DIA_ACTUAL] || "";
+      areaNota.addEventListener("input", () => {
+        const notas = obtenerNotas();
+        notas[DIA_ACTUAL] = areaNota.value;
+        localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas));
+        if (estadoGuardado) estadoGuardado.textContent = CONTENIDO[idiomaActual].guardadoAuto;
+      });
+    }
+
+    document.getElementById("btnDescargarDia")?.addEventListener("click", () => {
+      const t = CONTENIDO[idiomaActual];
+      const texto = (areaNota?.value || "").trim() || t.sinAnotaciones;
+      const contenido = `${t.archivoTitulo}\n${t.archivoSub}\n\n${texto}`;
+      const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = t.archivoNombre;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    aplicarIdioma(idiomaActual);
+  </script>
+</body>
+</html>
